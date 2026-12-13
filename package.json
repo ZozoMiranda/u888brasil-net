@@ -1,0 +1,26 @@
+{
+  "name": "u888-seo",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build:guia": "SITE_ID=guia astro build && SITE_ID=guia node scripts/postbuild.mjs",
+    "build:mundo": "SITE_ID=mundo astro build && SITE_ID=mundo node scripts/postbuild.mjs",
+    "build": "npm run build:guia && npm run build:mundo",
+    "dev": "astro dev"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "astro": "^5.18.2"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}
