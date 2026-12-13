@@ -1,0 +1,49 @@
+// Pós-build: noindex automático < 700 palavras, sitemap, robots, IndexNow key e auditoria de aceite (seção 14/15).
+import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { SITES } from '../src/lib/sites.mjs';
+
+const id = process.env.SITE_ID || 'guia';
+const S = SITES[id];
+const dist = `dist/${id}`;
+const MIN = 700;
+const files = [];
+(function walk(d) { for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') && files.push(p); } })(dist);
+
+const strip = (h) => h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ');
+const rows = [], erros = [], sitemap = [];
+for (const f of files) {
+  let h = readFileSync(f, 'utf8');
+  const rel = '/' + relative(dist, f).replace(/index\.html$/, '').replace(/\\/g, '/');
+  const main = (h.match(/<main[^>]*>([\s\S]*)<\/main>/) || [, ''])[1];
+  const words = strip(main).split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length;
+  const is404 = rel.startsWith('/404');
+  let noindex = /name="robots" content="noindex/.test(h);
+  if (!noindex && !is404 && words < MIN) {
+    h = h.replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex, follow">');
+    noindex = true; writeFileSync(f, h);
+  }
+  // auditoria
+  const title = (h.match(/<title>([^<]*)<\/title>/) || [, ''])[1];
+  const desc = (h.match(/<meta name="description" content="([^"]*)"/) || [, ''])[1];
+  const h1s = (h.match(/<h1[\s>]/g) || []).length;
+  if (h1s !== 1) erros.push(`${rel}: ${h1s} H1`);
+  if (/<iframe/i.test(h)) erros.push(`${rel}: iframe no HTML inicial`);
+  for (const img of h.match(/<img [^>]*>/g) || []) if (!/ width=/.test(img) || !/ height=/.test(img) || !/ alt=/.test(img)) erros.push(`${rel}: img sem width/height/alt ${img.slice(0, 80)}`);
+  for (const a of h.match(/<a [^>]*href="https:\/\/u888\.com[^"]*"[^>]*>/g) || []) if (!/rel="sponsored nofollow noopener"/.test(a) || !/target="_blank"/.test(a)) erros.push(`${rel}: link comercial sem rel/target`);
+  for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { JSON.parse(m[1]); } catch { erros.push(`${rel}: JSON-LD inválido`); } }
+  const tl = [...title].length, dl = [...desc].length;
+  if (!is404 && (tl > 60 || dl > 155)) erros.push(`${rel}: title ${tl} / description ${dl}`);
+  if (/!/.test(strip(main).replace(/<!--[\s\S]*?-->/g, ''))) erros.push(`${rel}: exclamação no texto`);
+  rows.push({ url: rel, words, noindex, tl, dl });
+  if (!noindex && !is404) sitemap.push(rel);
+}
+const today = new Date().toISOString().slice(0, 10);
+writeFileSync(`${dist}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.sort().map((u) => `  <url><loc>${S.url}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync(`${dist}/sitemap-index.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>${S.url}/sitemap.xml</loc><lastmod>${today}</lastmod></sitemap></sitemapindex>\n`);
+writeFileSync(`${dist}/robots.txt`, `User-agent: *\nAllow: /\n\nSitemap: ${S.url}/sitemap-index.xml\n`);
+writeFileSync(`${dist}/manifest.webmanifest`, JSON.stringify({ name: S.nome, short_name: S.nome, lang: 'pt-BR', start_url: '/', display: 'standalone', background_color: id === 'guia' ? '#0A0708' : '#07090A', theme_color: id === 'guia' ? '#E2405A' : '#B8E023', icons: [{ src: '/favicon.png', sizes: '512x512', type: 'image/png' }] }));
+writeFileSync(`dist/report-${id}.json`, JSON.stringify({ rows, erros }, null, 1));
+console.log(`\n[${id}] ${rows.length} páginas · ${sitemap.length} no sitemap · ${rows.filter((r) => r.noindex).length} noindex`);
+for (const r of rows.sort((a, b) => a.url.localeCompare(b.url))) console.log(`${r.noindex ? 'NOINDEX' : 'index  '} ${String(r.words).padStart(5)}  t${r.tl} d${r.dl}  ${r.url}`);
+console.log(erros.length ? `\nERROS (${erros.length}):\n` + erros.join('\n') : '\nSem erros de aceite.');
