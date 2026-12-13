@@ -1,0 +1,33 @@
+---
+import GamePage from '../components/GamePage.astro';
+import Hub from '../components/Hub.astro';
+import DesignHub from '../components/DesignHub.astro';
+import ArticlePage from '../components/ArticlePage.astro';
+import InfoPage from '../components/InfoPage.astro';
+import { SITE, jogos } from '../lib/site.js';
+import { CONTA, COMUNS } from '../data/paginas.js';
+
+export function getStaticPaths() {
+  const all = import.meta.glob('../data/artigos/*.json', { eager: true });
+  const arts = Object.values(all).map((m) => m.default);
+  const byslug = Object.fromEntries(arts.map((a) => [a.slug, a]));
+  const outros = arts.filter((a) => a.tipo === 'artigo');
+  const id = import.meta.env.SITE_ID || 'guia';
+  const base = id === 'guia' ? 'jogos' : 'slots';
+  const r = [{ params: { route: base }, props: { k: 'hub' } }];
+  for (const j of jogos) r.push({ params: { route: `${base}/${j.slug}` }, props: { k: 'game', j, art: byslug[j.slug] } });
+  if (id === 'guia') for (const [s, p] of Object.entries(CONTA)) r.push({ params: { route: s }, props: { k: 'info', slug: s, p } });
+  if (id === 'mundo') {
+    r.push({ params: { route: 'design' }, props: { k: 'dhub', arts: outros } });
+    for (const a of outros) r.push({ params: { route: `design/${a.slug}` }, props: { k: 'art', a } });
+  }
+  for (const [s, p] of Object.entries(COMUNS)) r.push({ params: { route: s }, props: { k: 'info', slug: s, p } });
+  return r;
+}
+const P = Astro.props;
+---
+{P.k === 'hub' && <Hub />}
+{P.k === 'game' && <GamePage j={P.j} art={P.art} />}
+{P.k === 'info' && <InfoPage slug={P.slug} p={P.p} />}
+{P.k === 'dhub' && <DesignHub arts={P.arts} />}
+{P.k === 'art' && <ArticlePage a={P.a} />}

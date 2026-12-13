@@ -1,0 +1,6 @@
+---
+import PilarA from '../components/PilarA.astro';
+import PilarB from '../components/PilarB.astro';
+import { isGuia } from '../lib/site.js';
+---
+{isGuia ? <PilarA /> : <PilarB />}

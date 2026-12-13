@@ -1,0 +1,9 @@
+---
+import Layout from '../components/Layout.astro';
+import { SITE } from '../lib/site.js';
+---
+<Layout title="Página não encontrada" description="A página que você procurou não existe." path="/404/" noindex>
+  <div class="wrap" style="padding:120px 24px;text-align:center"><p class="k">Erro 404</p><h1 style="margin:16px 0">Página não encontrada</h1>
+  <p style="color:var(--muted)">O endereço pode ter mudado. Volte ao início ou veja o catálogo.</p>
+  <p style="margin-top:28px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a class="btn" href="/">Início</a><a class="btn ghost" href={SITE.jogosBase}>{SITE.jogosLabel}</a></p></div>
+</Layout>
