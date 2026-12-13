@@ -1,0 +1,62 @@
+---
+import '@fontsource/anton/latin-400.css';
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '../styles/global.css';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import DemoModal from './DemoModal.astro';
+import { SITE, abs } from '../lib/site.js';
+const { title, description, path = '/', schema = [], og = SITE.og, noindex = false, demos = false } = Astro.props;
+const canonical = abs(path);
+const graph = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'Organization', '@id': SITE.url + '/#org', name: SITE.nome, url: SITE.url + '/', logo: SITE.url + '/brand/u888-logo.png' },
+  { '@type': 'WebSite', '@id': SITE.url + '/#site', url: SITE.url + '/', name: SITE.nome, inLanguage: 'pt-BR', publisher: { '@id': SITE.url + '/#org' } },
+  { '@type': 'WebPage', '@id': canonical + '#page', url: canonical, name: title, description, inLanguage: 'pt-BR', isPartOf: { '@id': SITE.url + '/#site' } },
+  ...schema ] };
+---
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}>
+<meta name="theme-color" content={SITE.id === 'guia' ? '#0A0708' : '#07090A'}>
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content={SITE.nome}>
+<meta property="og:title" content={title}><meta property="og:description" content={description}><meta property="og:url" content={canonical}>
+<meta property="og:image" content={abs(og)}><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<slot name="head" />
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.ga}`}></script>
+<script is:inline define:vars={{ ga: SITE.ga }}>
+  window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} window.gtag = gtag;
+  gtag('js', new Date()); gtag('config', ga);
+  document.addEventListener('click', function (e) {
+    var d = e.target.closest('[data-demo]'); if (d) gtag('event', 'demo_open', { game: d.dataset.demo });
+    var a = e.target.closest('a[href*="u888.com"]'); if (a) gtag('event', 'affiliate_click', { link_url: a.href.split('?')[0], link_text: (a.textContent || '').trim().slice(0, 40), page: location.pathname });
+  });
+</script>
+<script type="application/ld+json" set:html={JSON.stringify(graph)} />
+</head>
+<body data-site={SITE.id}>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<Header path={path} />
+<main id="conteudo"><slot /></main>
+<Footer />
+{demos && <DemoModal />}
+<script>
+  // parallax de mouse nos cards (seção 4.4) — desligado com reduced-motion
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(pointer:fine)').matches) {
+    document.querySelectorAll('.stage').forEach((s) => {
+      s.addEventListener('pointermove', (e) => { const r = s.getBoundingClientRect(); s.style.setProperty('--mx', String((e.clientX - r.left) / r.width - .5)); s.style.setProperty('--my', String((e.clientY - r.top) / r.height - .5)); });
+      s.addEventListener('pointerleave', () => { s.style.setProperty('--mx', '0'); s.style.setProperty('--my', '0'); });
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+---
+import Layout from './Layout.astro';
+import Crumbs from './Crumbs.astro';
+import { SITE, AFF, jogos } from '../lib/site.js';
+import { crumbLd, howToLd } from '../lib/schema.js';
+import { CADASTRO, SAQUE } from '../data/steps.js';
+const { slug, p } = Astro.props;
+const path = `/${slug}/`;
+const crumbs = [['Início', '/'], [p.h1.split(':')[0], path]];
+const steps = slug === 'cadastro' ? CADASTRO : slug === 'saque-pix' ? SAQUE : null;
+const schema = [crumbLd(crumbs)];
+if (steps) schema.push(howToLd(p.h1, slug === 'cadastro' ? 'PT10M' : 'PT5M', steps));
+const isList = (arr) => arr.length > 2 && arr.every((x) => x.length < 140);
+---
+<Layout title={p.title.length < 30 ? `${p.title} | ${SITE.nome}` : p.title} description={p.description} path={path} schema={schema} noindex={p.noindex}>
+  <Crumbs items={crumbs} />
+  <div class="wrap">
+    <header class="art-hero" style="grid-template-columns:1fr"><div><p class="k">{SITE.nome}</p><h1 style="margin-top:14px">{p.h1}</h1></div></header>
+    <div class="article">
+      <div class="prose">
+        {p.resumo && <div class="callout" style="grid-template-columns:1fr;margin-bottom:12px"><div><h2 style="margin:0 0 12px;font-size:24px">Resumo em quatro pontos</h2><ul class="ticks">{p.resumo.map((r) => <li>{r}</li>)}</ul></div></div>}
+        {p.secoes.map(([h, ps]) => <>
+          <h2>{h}</h2>
+          {h === 'Perguntas frequentes' ? ps.map((x) => { const k = x.indexOf('?') + 1; return <><h3>{x.slice(0, k)}</h3><p>{x.slice(k).trim()}</p></>; })
+            : ps === null && steps ? <ol class="num">{steps.map(([n, t]) => <li><span><strong>{n}.</strong> {t}</span></li>)}</ol>
+            : isList(ps) ? <ul>{ps.map((x) => <li>{x}</li>)}</ul> : ps.map((x) => <p>{x}</p>)}
+        </>)}
+        <p style="margin-top:40px"><a class="btn" href={AFF} rel="sponsored nofollow noopener" target="_blank">Criar conta na U888</a></p>
+      </div>
+      <aside class="aside">
+        <div class="card"><h2>Guia</h2><ul>
+          {SITE.id === 'guia' && <><li><a class="lk" href="/cadastro/">Cadastro passo a passo</a></li><li><a class="lk" href="/deposito/">Como depositar</a></li><li><a class="lk" href="/saque-pix/">Como sacar via PIX</a></li><li><a class="lk" href="/bonus/">Regras de bônus</a></li></>}
+          <li><a class="lk" href="/jogo-responsavel/">Jogo responsável</a></li><li><a class="lk" href={SITE.jogosBase}>Catálogo de slots</a></li></ul></div>
+        <div class="card"><h2>Demos grátis</h2><ul>{jogos.slice(0, 4).map((j) => <li><a class="lk" href={`${SITE.jogosBase}${j.slug}/`}>{j.nome}</a></li>)}</ul></div>
+      </aside>
+    </div>
+  </div>
+</Layout>

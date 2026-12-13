@@ -1,0 +1,36 @@
+---
+import { SITE, AFF } from '../lib/site.js';
+const { j, paras, idx = 0, headingLevel = 3 } = Astro.props;
+const H = `h${headingLevel}`;
+const v = (x) => x ?? 'Não publicado';
+const href = `${SITE.jogosBase}${j.slug}/`;
+---
+<article class="game" id={`jogo-${j.slug}`}>
+  <div class="side">
+  <div class="stage" style={`--glow:${j.cor}`}>
+    <img class="bgl" src={`/img/jogos/${j.slug}.webp`} alt="" width="1000" height="1000" loading="lazy" decoding="async" aria-hidden="true">
+    <img class="fg" src={`/img/jogos/${j.slug}.webp`} alt={`${j.nome}, slot online da ${j.estudio}`} width="1000" height="1000" loading={idx < 1 ? 'eager' : 'lazy'} decoding="async">
+    <span class="light" aria-hidden="true"></span>
+    <span class="tag">{j.estudio} · {j.ano}</span>
+    <img class="wm" src="/brand/u888-logo-dark.webp" alt="" width="556" height="99" loading="lazy" aria-hidden="true">
+  </div>
+  <div class="play">
+    <button class="pb demo-b" type="button" data-demo={j.slug} aria-label={`Abrir demo de ${j.nome}`}>
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>Jogar demo grátis</button>
+    <a class="pb real-b" href={AFF} rel="sponsored nofollow noopener" target="_blank">Jogar na U888</a>
+    <small>18+. Jogue com responsabilidade.</small>
+  </div>
+  </div>
+  <div class="txt">
+    <H><a href={href} style="text-decoration:none">{j.nome}</a></H>
+    <p class="studio">{j.estudio} · {j.tema}</p>
+    <dl class="spec">
+      <div><dt>RTP</dt><dd>{v(j.rtp)}</dd></div>
+      <div><dt>Volatilidade</dt><dd>{v(j.volatilidade)}</dd></div>
+      <div><dt>Grade</dt><dd>{v(j.grade)}</dd></div>
+      <div><dt>Ganho máx.</dt><dd>{v(j.ganhoMax)}</dd></div>
+    </dl>
+    {paras.map((p) => <p>{p}</p>)}
+    <div class="acts"><a class="lk" href={href}>Análise completa de {j.nome}</a></div>
+  </div>
+</article>

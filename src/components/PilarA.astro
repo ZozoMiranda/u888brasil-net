@@ -1,0 +1,156 @@
+---
+import Layout from './Layout.astro';
+import GameCard from './GameCard.astro';
+import Faq from './Faq.astro';
+import { jogos, editorial, AFF } from '../lib/site.js';
+import { faqLd, howToLd, itemListLd } from '../lib/schema.js';
+
+const cadastro = [
+  ['Acesse o site pelo endereço correto', 'Digite o endereço ou use um link que você reconheça como legítimo. Evite links recebidos de desconhecidos.'],
+  ['Preencha o cadastro com dados verdadeiros', 'Use seu número de telefone. Dados divergentes costumam travar a verificação e os saques.'],
+  ['Crie uma senha forte e exclusiva', 'Não reutilize a senha de e-mail, banco ou redes sociais.'],
+  ['Defina seus limites antes de jogar', 'Decida valor e tempo de uso e, se a plataforma oferecer ferramentas de limite, configure-as logo no início.'],
+  ['Conclua a verificação de identidade', 'Se a plataforma solicitar, envie os dados pedidos para confirmar a identidade. Isso evita atraso no primeiro saque.'],
+];
+const saque = [
+  ['Confira a verificação', 'Confira se a conta está verificada, quando a plataforma exigir.'],
+  ['Informe a chave PIX', 'Informe a chave PIX corretamente. Em geral, a conta de destino precisa estar no mesmo nome do titular do cadastro. Confirme essa regra nas condições da plataforma.'],
+  ['Verifique limites', 'Verifique valor mínimo, limites e prazos informados antes de solicitar.'],
+  ['Revise as regras de bônus', 'Revise as regras de bônus, pois ganhos ligados a uma oferta podem ter condições específicas de retirada.'],
+  ['Acompanhe o pedido', 'Acompanhe o status do pedido e, se houver demora, consulte o suporte pelos canais oficiais.'],
+];
+const faq = [
+  { q: 'O que é o Guia U888?', a: 'O Guia U888 é um conteúdo informativo que explica, passo a passo, como criar conta, depositar, sacar via PIX, entender bônus e escolher slots online, com glossário e orientações de jogo responsável.' },
+  { q: 'Como criar uma conta na U888?', a: 'Acesse o site pelo endereço correto, preencha o cadastro com dados verdadeiros, crie uma senha forte e conclua a verificação de identidade, se solicitada. É preciso ter 18 anos ou mais.' },
+  { q: 'Por que um saque pode demorar?', a: 'Os motivos mais comuns incluem verificação pendente, dados divergentes, regras de bônus não cumpridas e chave PIX em nome de outra pessoa. Consulte os prazos e condições informados na página de saque.' },
+  { q: 'Posso sacar o valor de um bônus?', a: 'Depende das condições da oferta, como requisito de apostas, prazo e limite de retirada. Leia as regras antes de ativar o bônus.' },
+  { q: 'Como evitar sites e mensagens falsas?', a: 'Use somente o endereço oficial, desconfie de promessas fáceis e nunca informe senha ou códigos de verificação a terceiros.' },
+  { q: 'Esqueci minha senha. O que fazer?', a: 'Use a opção de recuperação de senha no site oficial. Nenhum atendente legítimo precisa saber sua senha.' },
+  { q: 'Qual é a idade mínima para jogar?', a: 'É necessário ter 18 anos ou mais. Defina limites e procure apoio se perceber perda de controle.' },
+];
+const glossario = [
+  ['RTP', 'Retorno teórico de um jogo calculado sobre um número muito grande de rodadas'],
+  ['Volatilidade', 'Forma como os prêmios se distribuem: com mais frequência e menores, ou menos frequentes e maiores'],
+  ['RNG', 'Gerador de números aleatórios que define o resultado de cada rodada'],
+  ['Wild', 'Símbolo que costuma substituir outros para formar combinações'],
+  ['Scatter', 'Símbolo que geralmente ativa rodadas grátis ou outros recursos'],
+  ['Rodadas grátis', 'Giros concedidos sem descontar do saldo, conforme as regras do jogo'],
+  ['Requisito de apostas', 'Quantidade de movimentação exigida antes de liberar ganhos de um bônus'],
+  ['Banca', 'Valor reservado pelo jogador para entretenimento'],
+];
+const schema = [itemListLd(jogos), howToLd('Como criar conta na U888 em 5 passos', 'PT10M', cadastro), howToLd('Como sacar via PIX na U888', 'PT5M', saque), faqLd(faq)];
+---
+<Layout title="Guia U888: Como Cadastrar, Depositar, Sacar e Jogar Slots" description="Guia U888 passo a passo: cadastro, depósito, saque via PIX, bônus e como escolher slots online, com glossário e dicas de jogo responsável. 18+." path="/" schema={schema} demos>
+  <link slot="head" rel="preload" as="image" href="/img/hero-guia.webp" fetchpriority="high">
+
+  <section class="hero">
+    <div class="art"><img src="/img/hero-guia.webp" alt="Legionário romano do slot Reign of Rome, da Hacksaw Gaming" width="1400" height="933" fetchpriority="high"></div>
+    <div class="wrap">
+      <p class="k">Guia U888 · Brasil · 18+</p>
+      <h1>Guia U888: Passo a Passo para Começar e <em>Jogar Slots Online</em> no Brasil</h1>
+      <p class="lead">Antes de depositar o primeiro real, vale saber o que vem pela frente: como funciona o cadastro, quais dados costumam ser pedidos para confirmar a identidade, onde ficam as regras de bônus e como sacar um prêmio sem tropeçar em detalhes.</p>
+      <div class="ctas">
+        <a class="btn" href={AFF} rel="sponsored nofollow noopener" target="_blank">Criar conta na U888</a>
+        <a class="btn ghost" href="#demos">Ver o guia de slots</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust"><div class="wrap"><ul>
+    <li><span class="b">18+</span>Conteúdo para maiores</li><li><span class="b">PIX</span>Depósito e saque explicados</li>
+    <li><span class="b">HACKSAW</span>8 demos oficiais grátis</li><li><span class="b">IND</span>Guia independente</li>
+  </ul></div></div>
+
+  <section class="s"><div class="wrap cols2">
+    <div class="prose">
+      <p class="k">Por onde começar</p>
+      <p style="margin-top:16px">O Guia U888 organiza cada etapa em ordem, do primeiro acesso à escolha do slot, com explicações claras e cuidados que evitam dor de cabeça. Cada seção pode ser lida sozinha: quem já tem conta pode pular direto para o saque via PIX ou para as regras de bônus.</p>
+      <p>Na parte de jogos, reunimos oito títulos da Hacksaw Gaming com a demo oficial, que usa créditos fictícios e não exige cadastro. A ideia é simples: entender a mecânica antes de colocar saldo, e não o contrário. Conteúdo para maiores de 18 anos. Jogue com responsabilidade.</p>
+    </div>
+    <div>
+      <h2 class="sr">Atalhos do Guia U888</h2>
+      <div class="short two">
+        <a href="/deposito/"><h3>Como depositar</h3><p>Veja o que conferir antes de colocar saldo na conta.</p><span>Valor mínimo de depósito</span></a>
+        <a href="/saque-pix/"><h3>Como sacar via PIX</h3><p>Etapas, cuidados e motivos comuns de atraso.</p><span>Regras de saque</span></a>
+        <a href="/bonus/"><h3>Bônus e promoções</h3><p>Como ler as condições antes de ativar uma oferta.</p><span>Regras de bônus da U888</span></a>
+        <a href="/jogos/"><h3>Slots e jogos</h3><p>Compare títulos por tema, estúdio e recursos.</p><span>Catálogo de slots</span></a>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="s" id="demos">
+    <div class="wrap">
+      <div class="head">
+        <div><p class="k">Slots · demo grátis</p><h2>Como escolher e começar a jogar slots online</h2></div>
+        <p>Com a conta pronta, abra o catálogo de slots e compare os jogos por tema, estúdio, RTP, volatilidade e recursos de bônus. Antes do primeiro giro, leia o painel de informações do jogo, onde ficam a tabela de pagamentos, as linhas, os símbolos especiais e as regras de cada recurso. Cada rodada é definida por um gerador de números aleatórios (RNG), então não existe horário ou sequência que aumente a chance de ganhar.</p>
+      </div>
+      <div class="games">
+        {jogos.map((j, i) => <GameCard j={j} paras={editorial[j.slug].A} idx={i} />)}
+      </div>
+      <p style="margin-top:28px;color:var(--muted);font-size:14px">RTP padrão informado pelo estúdio. Pode variar com compra de bônus. Demo carregada do servidor oficial da Hacksaw Gaming.</p>
+    </div>
+  </section>
+
+  <section class="final"><div class="wrap"><div class="box">
+    <div><h2>Testou a demo? Agora é com limites.</h2><p>Crie a conta com dados verdadeiros e defina orçamento antes do primeiro depósito.</p></div>
+    <a class="btn" href={AFF} rel="sponsored nofollow noopener" target="_blank">Criar conta na U888</a>
+  </div></div></section>
+
+  <section class="s" id="cadastro"><div class="wrap">
+    <div class="head"><div><p class="k">Passo a passo</p><h2>Como criar conta na U888 em 5 passos</h2></div><p>Cinco etapas para abrir a conta do jeito certo e evitar travas na verificação e nos saques. Detalhes em <a class="lk" href="/cadastro/">cadastro passo a passo</a>.</p></div>
+    <ol class="steps">{cadastro.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
+  </div></section>
+
+  <section class="s"><div class="wrap cols2">
+    <div class="prose"><p class="k">Segurança</p><h2 style="margin:14px 0 18px">Como entrar na conta e manter o acesso seguro</h2>
+      <p>Para fazer login, use apenas o endereço oficial e confira o cadeado de segurança no navegador. Algumas práticas reduzem o risco de golpes.</p></div>
+    <ul class="ticks">
+      <li>Desconfie de mensagens, anúncios ou perfis que prometem "bônus secretos" ou pedem sua senha.</li>
+      <li>Nunca compartilhe senha, códigos de verificação ou dados do documento com terceiros.</li>
+      <li>Ative a verificação em duas etapas, se estiver disponível.</li>
+      <li>Em caso de esquecimento, use apenas a recuperação de senha do site oficial.</li>
+    </ul>
+  </div></section>
+
+  <section class="s"><div class="wrap cols2">
+    <div class="prose"><p class="k">Depósito</p><h2 style="margin:14px 0 18px">Como depositar na U888: o que conferir antes de confirmar</h2>
+      <p>Antes de concluir um depósito, confira o valor mínimo, a forma de pagamento escolhida, os dados da transação e se há alguma condição ligada a bônus. Guarde o comprovante até ver o saldo refletido na conta. O detalhamento completo está em <a href="/deposito/">como depositar</a>.</p></div>
+    <div class="prose"><p class="k">Saque</p><h2 style="margin:14px 0 18px">Como sacar via PIX: passo a passo e cuidados</h2>
+      <ol class="num">{saque.map(([, t]) => <li>{t}</li>)}</ol>
+      <p style="margin-top:16px">Os detalhes estão em <a href="/saque-pix/">como sacar via PIX</a>.</p></div>
+  </div></section>
+
+  <section class="s"><div class="wrap cols2">
+    <div class="prose"><p class="k">Bônus</p><h2 style="margin:14px 0 18px">Bônus: checklist de leitura antes de ativar</h2>
+      <p>As condições de cada oferta ficam em <a href="/bonus/">regras de bônus da U888</a>. Leia os cinco pontos abaixo antes de aceitar qualquer promoção.</p></div>
+    <ul class="ticks">
+      <li><b>Requisito de uso:</b> quantas vezes o valor precisa ser movimentado antes de liberar a retirada.</li>
+      <li><b>Prazo de validade</b> do bônus e das rodadas grátis.</li>
+      <li><b>Jogos elegíveis</b> e quanto cada um contribui para o requisito.</li>
+      <li><b>Limite de retirada</b> de ganhos obtidos com a oferta.</li>
+      <li><b>Valor mínimo de depósito</b> exigido para participar.</li>
+    </ul>
+  </div></section>
+
+  <section class="s" id="glossario"><div class="wrap">
+    <div class="head"><div><p class="k">Glossário</p><h2>Glossário de termos que todo iniciante deve conhecer</h2></div></div>
+    <div class="tblw"><table class="tbl"><thead><tr><th scope="col">Termo</th><th scope="col">O que significa</th></tr></thead>
+      <tbody>{glossario.map(([t, d]) => <tr><td>{t}</td><td>{d}</td></tr>)}</tbody></table></div>
+  </div></section>
+
+  <section class="s" id="jogo-responsavel"><div class="wrap"><div class="callout">
+    <div class="b18" aria-hidden="true">18+</div>
+    <div class="prose"><h2 style="font-size:clamp(26px,3vw,40px);margin-bottom:12px">Jogo responsável: entretenimento com limites</h2>
+      <p>Slots são lazer, e não fonte de renda. Defina um orçamento, faça pausas e nunca use dinheiro de contas e necessidades básicas. Se sentir que perdeu o controle, interrompa o jogo, converse com alguém de confiança e busque apoio profissional ou grupos como o Jogadores Anônimos. Mais informações em <a href="/jogo-responsavel/">jogo responsável</a>.</p></div>
+  </div></div></section>
+
+  <section class="s" id="faq"><div class="wrap">
+    <div class="head"><div><p class="k">FAQ</p><h2>Perguntas frequentes sobre o Guia U888</h2></div><p>Respostas curtas às dúvidas mais comuns sobre conta, saque, bônus e segurança.</p></div>
+    <Faq items={faq} />
+  </div></section>
+
+  <section class="final"><div class="wrap"><div class="box">
+    <div><h2>Pronto para começar com segurança?</h2><p>+18. Defina limites antes de jogar. Conteúdo informativo, sem garantia de ganhos.</p></div>
+    <a class="btn" href={AFF} rel="sponsored nofollow noopener" target="_blank">Criar conta na U888</a>
+  </div></div></section>
+</Layout>

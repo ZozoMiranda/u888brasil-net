@@ -1,0 +1,12 @@
+---
+import { SITE, AFF } from '../lib/site.js';
+const { path } = Astro.props;
+---
+<div class="top18"><div class="wrap"><span><b>18+</b> · Conteúdo independente sobre a U888</span><span>Jogue com responsabilidade</span></div></div>
+<header class="hdr"><div class="wrap">
+  <a class="logo" href="/" aria-label={`${SITE.nome} — início`}><img src="/brand/u888-logo-dark.webp" alt="U888" width="556" height="99" fetchpriority="high"></a>
+  <nav class="nav" aria-label="Principal">
+    {SITE.nav.map(([t, h]) => <a href={h} aria-current={path === h ? 'page' : undefined}>{t}</a>)}
+  </nav>
+  <a class="btn" href={AFF} rel="sponsored nofollow noopener" target="_blank">Criar conta</a>
+</div></header>

@@ -1,0 +1,26 @@
+---
+import Layout from './Layout.astro';
+import Crumbs from './Crumbs.astro';
+import Blocks from './Blocks.astro';
+import { SITE, jogos } from '../lib/site.js';
+import { crumbLd } from '../lib/schema.js';
+const { a } = Astro.props;
+const path = `/design/${a.slug}/`;
+const h1 = (a.meta.h1 || a.titulo).replace(/!/g, '');
+const crumbs = [['Início', '/'], ['Design', '/design/'], [h1, path]];
+let title = (a.meta.title || h1).replace(/!/g, '');
+if (title.length > 60) title = title.slice(0, 57).replace(/\s+\S*$/, '') + '…';
+const description = (a.meta.description || '').slice(0, 155);
+const secoes = a.secoes.filter((s) => s.blocks.length || s.h2);
+---
+<Layout title={title} description={description} path={path} schema={[crumbLd(crumbs), { '@type': 'Article', headline: h1, inLanguage: 'pt-BR', author: { '@type': 'Organization', name: SITE.nome }, publisher: { '@id': SITE.url + '/#org' }, dateModified: '2026-12-13' }]}>
+  <Crumbs items={crumbs} />
+  <div class="wrap">
+    <header class="art-hero" style="grid-template-columns:1fr"><div><p class="k">Design · comparativos</p><h1 style="margin-top:14px;max-width:22ch">{h1}</h1></div></header>
+    <div class="article">
+      <div class="prose">{secoes.map((s) => <>{s.h2 && <h2>{s.h2}</h2>}<Blocks blocks={s.blocks} /></>)}</div>
+      <aside class="aside"><div class="card"><h2>Demos grátis</h2><ul>{jogos.map((j) => <li><a class="lk" href={`/slots/${j.slug}/`}>{j.nome}</a></li>)}</ul></div>
+        <div class="card"><h2>Guia</h2><ul><li><a class="lk" href="/">Como avaliar um slot</a></li><li><a class="lk" href="/jogo-responsavel/">Jogo responsável</a></li></ul></div></aside>
+    </div>
+  </div>
+</Layout>

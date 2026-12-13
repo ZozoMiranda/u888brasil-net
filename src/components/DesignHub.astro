@@ -1,0 +1,23 @@
+---
+import Layout from './Layout.astro';
+import Crumbs from './Crumbs.astro';
+import { crumbLd } from '../lib/schema.js';
+const { arts } = Astro.props;
+const crumbs = [['Início', '/'], ['Design', '/design/']];
+---
+<Layout title="Comparativos e Guias de Slots | Mundo U888" description="Comparativos de slots como Fortune Rabbit vs Fortune Tiger e Zeus vs Hades, guias de wilds e scatters, Megaways e slots de apostas baixas. 18+." path="/design/" schema={[crumbLd(crumbs)]}>
+  <Crumbs items={crumbs} />
+  <div class="wrap">
+    <header class="art-hero" style="grid-template-columns:1fr"><div><p class="k">Design · comparativos</p><h1 style="margin:14px 0 18px">Comparativos e guias de slots</h1>
+      <div class="prose"><p>Comparativos lado a lado e guias de conceitos para quem quer escolher slots com critério. Cada texto explica mecânicas, estilo visual e perfil de jogador, sem promessa de ganho.</p>
+      <p>Os comparativos colocam frente a frente jogos parecidos, como as duas versões de Sweet Bonanza ou os títulos de mitologia grega da Pragmatic Play. A ideia é mostrar onde eles se separam: grade, forma de pagar, multiplicadores, volatilidade e, principalmente, a sensação de jogo que cada um entrega.</p>
+      <p>Os guias de conceito explicam termos que aparecem em quase todo slot, como wilds e scatters, e formatos como Megaways e jogos de aposta mínima baixa. São leituras curtas para quem quer entender o painel de informações de um jogo sem depender de tradução.</p>
+      <p>Nenhum texto daqui substitui o painel oficial do jogo. Os números citados vêm das informações publicadas pelos estúdios e podem mudar em novas versões. Antes de jogar com saldo, confira os valores na própria tela do jogo e teste a demo.</p></div></div></header>
+    <div class="prose" style="padding-top:28px"><h2 style="font-size:clamp(24px,2.6vw,34px);margin-bottom:12px">Como ler um comparativo</h2>
+      <p>Comece pela tabela de características: RTP, volatilidade, grade e ganho máximo dão o perfil matemático de cada jogo. Em seguida, leia a parte de mecânicas, que explica como os prêmios acontecem na prática, e só então olhe o veredito. Assim você forma sua própria opinião antes de ler a nossa.</p>
+      <p>Dois jogos com o mesmo RTP podem entregar experiências muito diferentes. A volatilidade e o formato dos bônus pesam mais na sensação de jogo do que o percentual de retorno, que só se aproxima do valor teórico ao longo de um número enorme de rodadas.</p>
+      <p>Por fim, teste. Quase todo jogo citado aqui tem versão demo, e dez minutos com créditos fictícios dizem mais sobre o ritmo de um slot do que qualquer tabela. Se quiser começar por títulos com demo embutida, veja o <a href="/slots/">catálogo de slots por design</a>, com oito jogos da Hacksaw Gaming analisados pela arte, pelo som e pela animação.</p>
+      <p>Todos os textos são para maiores de 18 anos e não garantem ganhos. Jogue com limites.</p></div>
+    <div class="list" style="padding:20px 0 80px">{arts.map((a) => <a href={`/design/${a.slug}/`}><h2>{(a.meta.h1 || a.titulo).replace(/!/g, '')}</h2><p>{a.meta.description}</p></a>)}</div>
+  </div>
+</Layout>

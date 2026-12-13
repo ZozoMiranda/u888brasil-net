@@ -1,0 +1,147 @@
+---
+import Layout from './Layout.astro';
+import GameCard from './GameCard.astro';
+import Faq from './Faq.astro';
+import { jogos, editorial, AFF, contaUrl } from '../lib/site.js';
+import { faqLd, howToLd, itemListLd } from '../lib/schema.js';
+import idx from '../data/artigos-index.json';
+
+const criterios = [
+  ['Direção de arte', 'Paleta de cores, desenho dos símbolos, cenários e coerência com o tema', 'Define a identidade do jogo e a legibilidade dos símbolos na tela'],
+  ['Animações', 'Fluidez dos giros, transições e efeitos nas combinações premiadas', 'Animações pesadas demais podem causar lentidão em aparelhos mais simples'],
+  ['Trilha sonora e efeitos', 'Qualidade do áudio, variação das músicas e opção de silenciar', 'Contribui para a imersão e evita fadiga em sessões mais longas'],
+  ['Interface no celular', 'Botões acessíveis, textos legíveis e funcionamento em tela vertical ou horizontal', 'Boa parte das sessões acontece no smartphone'],
+  ['Recursos de bônus', 'Rodadas grátis, multiplicadores, símbolos wild e scatter, compra de bônus (quando existir)', 'Mudam o ritmo do jogo e a forma como os prêmios acontecem'],
+  ['RTP e volatilidade', 'Valores informados no painel do jogo', 'Ajudam a escolher o estilo de jogo mais compatível com seu perfil e seu orçamento'],
+  ['Estúdio desenvolvedor', 'Reputação, histórico de lançamentos e informações oficiais do jogo', 'Indica a procedência e a consistência técnica do título'],
+];
+const comecar = [
+  ['Crie sua conta', 'É necessário ter 18 anos ou mais e informar dados verdadeiros.'],
+  ['Defina seus limites', 'Decida quanto e por quanto tempo pretende jogar antes de começar.'],
+  ['Deposite', 'Siga o passo a passo de depósito e confira valores mínimos e prazos.'],
+  ['Escolha seu slot', 'Compare estilo visual, RTP, volatilidade e recursos no catálogo de slots.'],
+  ['Solicite o saque', 'Veja as regras de saque via PIX e confira exigências de verificação.'],
+];
+const faq = [
+  { q: 'O que é a U888 Brasil?', a: 'A U888 Brasil é uma plataforma de slots online. Esta página reúne um guia para escolher caça-níqueis por gráficos, trilha sonora e animação, além de atalhos para bônus, depósito, saque e jogo responsável.' },
+  { q: 'Como escolher um bom slot online?', a: 'Combine critérios visuais e técnicos: direção de arte, fluidez das animações, qualidade do som, RTP, volatilidade, recursos de bônus e funcionamento no celular. O painel de informações de cada jogo mostra as regras e os dados oficiais do estúdio.' },
+  { q: 'O que é RTP em um caça-níquel?', a: 'RTP (Return to Player) é o percentual teórico que um slot devolve aos jogadores ao longo de um número muito grande de rodadas. Ele não garante resultado em sessões curtas, e o valor de cada jogo é informado pelo estúdio.' },
+  { q: 'O que significa volatilidade nos slots?', a: 'Volatilidade indica como os prêmios se distribuem. Slots de baixa volatilidade tendem a pagar prêmios menores com mais frequência. Os de alta volatilidade tendem a pagar menos vezes, com prêmios potencialmente maiores.' },
+  { q: 'Slots com gráficos em alta resolução consomem muitos dados no celular?', a: 'O consumo varia conforme o jogo, a duração da sessão e a qualidade gráfica. Jogos com muitas animações e efeitos tendem a usar mais dados. Preferir uma rede Wi-Fi estável ajuda a manter a fluidez.' },
+  { q: 'É possível reduzir animações ou desativar o som?', a: 'Muitos slots oferecem controle de som e modo turbo, que acelera as animações. As opções disponíveis variam por título e ficam no menu de configurações de cada jogo.' },
+  { q: 'Como depositar e sacar na U888 Brasil?', a: 'Os passos de depósito e de saque via PIX estão detalhados nas páginas Como depositar e Como sacar. Confira sempre valores mínimos, prazos e regras de verificação antes de solicitar uma transação.' },
+  { q: 'Qual é a idade mínima para jogar?', a: 'É necessário ter 18 anos ou mais. Jogue com limites definidos e, se perceber perda de controle, procure apoio especializado.' },
+];
+const artigos = idx.filter((a) => a.tipo === 'artigo').slice(0, 4);
+const schema = [itemListLd(jogos), howToLd('Como começar na U888 Brasil', 'PT15M', comecar), faqLd(faq)];
+---
+<Layout title="U888 Brasil: Slots Online com Gráficos e Design Incríveis" description="Guia da U888 Brasil para escolher slots online por gráficos, som e animação, com dicas de jogo responsável e respostas às dúvidas mais comuns. 18+." path="/" schema={schema} demos>
+  <link slot="head" rel="preload" as="image" href="/img/hero-mundo.webp" fetchpriority="high">
+
+  <section class="hero">
+    <div class="art"><img src="/img/hero-mundo.webp" alt="Faraó amaldiçoado do slot Cursed Crypt, da Hacksaw Gaming" width="1400" height="985" fetchpriority="high"></div>
+    <div class="wrap">
+      <p class="k">U888 Brasil · guia de slots · 18+</p>
+      <h1>Slots Online na U888 Brasil: <em>Gráficos, Som e Design</em> em Destaque</h1>
+      <p class="lead">Quem escolhe um caça-níquel costuma começar pelo que vê e ouve: a paleta de cores, a modelagem dos personagens, o ritmo das animações e o som de cada giro.</p>
+      <div class="ctas">
+        <a class="btn" href={AFF} rel="sponsored nofollow noopener" target="_blank">Criar conta na U888</a>
+        <a class="btn ghost" href="#avaliar">Ver o guia de slots</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust"><div class="wrap"><ul>
+    <li><span class="b">18+</span>Conteúdo para maiores</li><li><span class="b">ARTE</span>Análise por direção de arte</li>
+    <li><span class="b">HACKSAW</span>8 demos oficiais grátis</li><li><span class="b">IND</span>Conteúdo independente</li>
+  </ul></div></div>
+
+  <section class="s"><div class="wrap cols2">
+    <div class="prose">
+      <p class="k">Por que olhar o design</p>
+      <p style="margin-top:16px">Este guia da U888 Brasil mostra como avaliar slots online por direção de arte e produção audiovisual, sem perder de vista o que realmente importa na hora de jogar: regras claras, RTP, volatilidade e jogo responsável.</p>
+      <p>Para cada jogo da seleção, a ficha visual vem antes da técnica. Primeiro, o que a tela comunica: cor, traço, movimento e som. Depois, os números. A demo oficial roda direto na página, com créditos fictícios, para você conferir cada ponto com os próprios olhos.</p>
+    </div>
+    <div>
+      <h2 style="font-size:clamp(22px,2.4vw,30px);margin-bottom:18px">Explore a U888 Brasil: bônus, depósito, saque e catálogo de slots</h2>
+      <div class="short two">
+        <a href={contaUrl('/bonus/')}><h3>Bônus e promoções</h3><p>Consulte as condições de cada oferta, como requisitos de uso e prazos, antes de ativar qualquer bônus.</p><span>Regras de bônus da U888</span></a>
+        <a href={contaUrl('/saque-pix/')}><h3>Saque via PIX</h3><p>Veja o passo a passo para solicitar saques via PIX e o que conferir antes de pedir a transferência.</p><span>Como sacar via PIX</span></a>
+        <a href={contaUrl('/deposito/')}><h3>Depósito</h3><p>Entenda como depositar, quais dados conferir e como acompanhar a confirmação do aporte na sua conta.</p><span>Como depositar</span></a>
+        <a href="/slots/"><h3>Catálogo de slots</h3><p>Navegue pelo acervo de caça-níqueis online e compare títulos por tema, estúdio, recursos e estilo visual.</p><span>Ver todos os slots</span></a>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="s" id="demos"><div class="wrap">
+    <div class="head"><div><p class="k">Ficha visual · demo grátis</p><h2>Oito slots para avaliar pela arte, pelo som e pela animação</h2></div>
+      <p>Cada bloco traz a leitura visual do jogo e, em seguida, os números oficiais. A demo abre em tela cheia, sem cadastro.</p></div>
+    <div class="games">{jogos.map((j, i) => <GameCard j={j} paras={editorial[j.slug].B} idx={i} />)}</div>
+    <p style="margin-top:28px;color:var(--muted);font-size:14px">RTP padrão informado pelo estúdio. Demo carregada do servidor oficial da Hacksaw Gaming.</p>
+  </div></section>
+
+  <section class="final"><div class="wrap"><div class="box">
+    <div><h2>Gostou da arte? Jogue com limites.</h2><p>Conta com dados verdadeiros, orçamento definido e pausas regulares.</p></div>
+    <a class="btn" href={AFF} rel="sponsored nofollow noopener" target="_blank">Criar conta na U888</a>
+  </div></div></section>
+
+  <section class="s"><div class="wrap cols2">
+    <div class="prose"><p class="k">Fundamentos</p><h2 style="margin:14px 0 18px">Slots online: o que são e como funcionam</h2>
+      <p>Slots online, também chamados de caça-níqueis ou máquinas de slot, são jogos digitais em que símbolos giram em rolos e formam combinações premiadas conforme as regras de cada título. O resultado de cada rodada é definido por um gerador de números aleatórios (RNG), o que significa que giros anteriores não influenciam os seguintes.</p>
+      <p>Por isso, aparência e trilha sonora não alteram a chance de ganhar: são parte da experiência de entretenimento. Para entender as regras de verdade, abra o painel de informações do jogo, onde ficam tabela de pagamentos, linhas, símbolos especiais e recursos de bônus.</p></div>
+    <div class="prose"><h3 style="margin-bottom:14px">RTP e volatilidade: dois conceitos que todo jogador deve conhecer</h3>
+      <p>O RTP (Return to Player) é o percentual teórico que um slot devolve aos jogadores ao longo de um volume muito grande de rodadas. Não é uma promessa para uma sessão curta. Já a volatilidade descreve a distribuição dos prêmios: títulos de baixa volatilidade tendem a pagar valores menores com mais frequência, enquanto os de alta volatilidade tendem a pagar menos vezes, com prêmios potencialmente maiores. Os valores oficiais são informados pelo estúdio de cada jogo.</p></div>
+  </div></section>
+
+  <section class="s" id="avaliar"><div class="wrap">
+    <div class="head"><div><p class="k">Método</p><h2>Como avaliar um caça-níquel: gráficos, trilha sonora e animação</h2></div>
+      <p>Um bom slot une qualidade audiovisual e clareza de regras. A tabela abaixo organiza os critérios mais úteis para comparar títulos antes de jogar.</p></div>
+    <div class="tblw"><table class="tbl"><thead><tr><th scope="col">Critério</th><th scope="col">O que observar</th><th scope="col">Por que importa</th></tr></thead>
+      <tbody>{criterios.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody></table></div>
+  </div></section>
+
+  <section class="s"><div class="wrap">
+    <div class="head"><div><p class="k">Formatos</p><h2>Tipos de slots e temas mais comuns</h2></div>
+      <p>Em geral, os caça-níqueis online se dividem em alguns formatos. Consulte o <a class="lk" href="/slots/">catálogo de slots</a> para ver quais títulos estão disponíveis.</p></div>
+    <div class="short">
+      <div class="short-i"><h3>Slots clássicos</h3><p>Poucos rolos e poucas linhas, com visual inspirado nas máquinas tradicionais.</p></div>
+      <div class="short-i"><h3>Vídeo slots</h3><p>Mais rolos, animações elaboradas, histórias e recursos de bônus.</p></div>
+      <div class="short-i"><h3>Slots com jackpot</h3><p>Incluem prêmios acumulados que dependem das regras de cada jogo.</p></div>
+      <div class="short-i"><h3>Slots temáticos</h3><p>Mitologia, aventura, culturas antigas, frutas, ficção científica e muitos outros universos visuais.</p></div>
+    </div>
+  </div></section>
+
+  <section class="s"><div class="wrap cols2">
+    <div class="prose"><p class="k">Mobile</p><h2 style="margin:14px 0 18px">Interface e experiência no celular: o que faz diferença</h2>
+      <p>Menus claros e botões bem posicionados deixam a navegação mais confortável, principalmente em telas pequenas. Algumas práticas simples ajudam a jogar com mais conforto: usar uma conexão estável, ajustar o brilho da tela, revisar as configurações de som e verificar se o jogo oferece modo turbo ou opções de animação reduzida.</p>
+      <p>Se notar lentidão, feche aplicativos em segundo plano ou teste outro título. Slots com muitos efeitos visuais exigem mais do aparelho.</p></div>
+    <div class="prose"><p class="k">Leituras de design</p><h2 style="margin:14px 0 18px">Comparativos e guias</h2>
+      <div class="list">{artigos.map((a) => <a href={`/design/${a.slug}/`}><h3 style="font-size:22px">{a.titulo.replace(/!/g, '')}</h3></a>)}</div>
+      <p style="margin-top:14px"><a href="/design/">Ver todos os comparativos</a></p></div>
+  </div></section>
+
+  <section class="s"><div class="wrap">
+    <div class="head"><div><p class="k">Passo a passo</p><h2>Como começar na U888 Brasil: cadastro, depósito e saque</h2></div>
+      <p>Detalhes em <a class="lk" href={contaUrl('/deposito/')}>como depositar</a> e <a class="lk" href={contaUrl('/saque-pix/')}>como sacar via PIX</a>.</p></div>
+    <ol class="steps">{comecar.map(([n, t]) => <li><strong>{n}</strong><span>{t}</span></li>)}</ol>
+  </div></section>
+
+  <section class="s"><div class="wrap cols2">
+    <div class="prose"><p class="k">Bônus</p><h2 style="margin:14px 0 18px">Bônus e promoções: o que conferir antes de ativar</h2>
+      <p>Bônus podem ampliar o tempo de jogo, mas vêm com condições. Antes de aceitar uma oferta, leia com atenção os requisitos de uso, o prazo de validade, os jogos elegíveis e as regras de retirada de ganhos. Todas as condições estão em <a href={contaUrl('/bonus/')}>regras de bônus da U888</a>.</p></div>
+    <div class="callout" id="jogo-responsavel"><div class="b18" aria-hidden="true">18+</div>
+      <div class="prose"><h2 style="font-size:clamp(24px,2.6vw,34px);margin-bottom:10px">Jogo responsável na U888 Brasil</h2>
+      <p>Slots são entretenimento e não uma fonte de renda. Defina limites de tempo e de valor, faça pausas regulares e nunca jogue com dinheiro destinado a contas e necessidades básicas. Se sentir que está perdendo o controle, interrompa o jogo e busque apoio profissional ou grupos de ajuda como o Jogadores Anônimos. Veja mais em <a href="/jogo-responsavel/">jogo responsável</a>.</p></div></div>
+  </div></section>
+
+  <section class="s" id="faq"><div class="wrap">
+    <div class="head"><div><p class="k">FAQ</p><h2>Perguntas frequentes sobre slots e a U888 Brasil</h2></div><p>Respostas curtas para as dúvidas mais comuns.</p></div>
+    <Faq items={faq} />
+  </div></section>
+
+  <section class="final"><div class="wrap"><div class="box">
+    <div><h2>Demos grátis antes. Limites sempre.</h2><p>+18. Este conteúdo é informativo e não garante ganhos.</p></div>
+    <a class="btn" href={AFF} rel="sponsored nofollow noopener" target="_blank">Criar conta na U888</a>
+  </div></div></section>
+</Layout>
+<style>.short-i{padding:26px;border:1px solid var(--line);background:var(--bg-1);border-radius:var(--r)}.short-i h3{margin-bottom:10px}.short-i p{color:var(--muted);font-size:15px}</style>

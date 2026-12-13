@@ -1,0 +1,54 @@
+---
+import { jogos, demoUrl } from '../lib/site.js';
+const cfg = Object.fromEntries(jogos.map((j) => [j.slug, { nome: j.nome, d: demoUrl(j, 'desktop'), m: demoUrl(j, 'mobile'), f: j.demoFallback }]));
+---
+<dialog id="demo" class="demo" aria-label="Demo do jogo">
+  <div class="demo__bar">
+    <span class="demo__name"></span>
+    <span class="demo__note">Créditos fictícios · +18</span>
+    <a class="demo__ext" target="_blank" rel="noopener">Abrir em nova aba</a>
+    <button class="demo__close" type="button" aria-label="Fechar demo">×</button>
+  </div>
+  <div class="demo__stage"><p class="demo__status">Carregando demo…</p></div>
+</dialog>
+<script type="application/json" id="demo-cfg" set:html={JSON.stringify(cfg)} />
+<script>
+  const CFG = JSON.parse(document.getElementById('demo-cfg')!.textContent || '{}');
+  const dlg = document.getElementById('demo') as HTMLDialogElement;
+  const stage = dlg.querySelector('.demo__stage')!;
+  const ext = dlg.querySelector('.demo__ext') as HTMLAnchorElement;
+  let opener: HTMLElement | null = null, t1: number | undefined, t2: number | undefined;
+  const status = (txt: string) => { let s = stage.querySelector('.demo__status'); if (!s) { s = document.createElement('p'); s.className = 'demo__status'; stage.prepend(s); } s.textContent = txt; };
+  function close() {
+    clearTimeout(t1); clearTimeout(t2);
+    stage.querySelectorAll('iframe').forEach((f) => { f.src = ''; f.remove(); });
+    if (dlg.open) dlg.close();
+    opener?.focus();
+  }
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest('[data-demo]') as HTMLElement | null;
+    if (!btn) return;
+    const j = CFG[btn.dataset.demo!]; if (!j) return;
+    opener = btn;
+    dlg.querySelector('.demo__name')!.textContent = j.nome;
+    const primary = matchMedia('(max-width: 760px)').matches ? j.m : j.d;
+    ext.href = primary;
+    status('Carregando demo…');
+    dlg.showModal();
+    const f = document.createElement('iframe');
+    f.title = `Demo de ${j.nome}`;
+    f.allow = 'fullscreen; autoplay';
+    f.referrerPolicy = 'no-referrer-when-downgrade';
+    f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-pointer-lock');
+    let etapa = 0;
+    f.addEventListener('load', () => { if (f.src && f.src !== 'about:blank') { clearTimeout(t1); clearTimeout(t2); stage.querySelector('.demo__status')?.remove(); } });
+    t1 = window.setTimeout(() => {
+      etapa = 1; ext.href = j.f; status('Fonte principal lenta. Tentando fonte alternativa…'); f.src = j.f;
+      t2 = window.setTimeout(() => { if (etapa === 1) { status('A demo não carregou. Use “Abrir em nova aba”.'); ext.focus(); } }, 8000);
+    }, 8000);
+    f.src = primary;
+    stage.append(f);
+  });
+  dlg.querySelector('.demo__close')!.addEventListener('click', close);
+  dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+</script>

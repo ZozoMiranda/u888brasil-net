@@ -1,0 +1,73 @@
+---
+import Layout from './Layout.astro';
+import Crumbs from './Crumbs.astro';
+import Blocks from './Blocks.astro';
+import Faq from './Faq.astro';
+import { SITE, AFF, jogos, editorial, isGuia, contaUrl } from '../lib/site.js';
+import { crumbLd, faqLd, gameLd } from '../lib/schema.js';
+const { j, art } = Astro.props;
+const base = SITE.jogosBase;
+const path = `${base}${j.slug}/`;
+const crumbs = [['Início', '/'], [SITE.jogosLabel, base], [j.nome, path]];
+const i = jogos.findIndex((x) => x.slug === j.slug);
+const irmaos = [jogos[(i + 1) % jogos.length], jogos[(i + jogos.length - 1) % jogos.length]];
+const v = (x) => x ?? 'Não publicado';
+// Guia = jogabilidade (intro, recursos, como jogar, estratégias, FAQ). Mundo = direção de arte (tema, símbolos, semelhantes, veredito).
+const title = isGuia ? `${j.nome}: Como Jogar, Recursos e Demo Grátis | Guia U888` : `${j.nome}: Arte, Som e Design do Slot | Mundo U888`;
+const h1 = isGuia ? (art.meta.h1 || j.nome) : `${j.nome}: direção de arte, som e animação`;
+const description = isGuia
+  ? `${j.nome} da ${j.estudio}: como jogar, recursos, bônus e dicas, com demo grátis. RTP ${v(j.rtp)}, volatilidade ${v(j.volatilidade).toLowerCase()}. 18+.`.slice(0, 155)
+  : `Análise visual de ${j.nome}: paleta, personagens, animação e trilha do slot da ${j.estudio}, com demo grátis e ficha técnica. 18+.`.slice(0, 155);
+const secoes = isGuia ? art.guia : art.mundo;
+const schema = [crumbLd(crumbs), gameLd(j, SITE.url + path)];
+if (isGuia && art.faq.length) schema.push(faqLd(art.faq));
+const titleLen = title.length;
+---
+<Layout title={titleLen > 60 ? (isGuia ? `${j.nome}: Como Jogar e Demo Grátis` : `${j.nome}: Arte, Som e Design do Slot`) : title} description={description} path={path} schema={schema} og={`/img/jogos/${j.slug}-wide.webp`} demos>
+  <Crumbs items={crumbs} />
+  <div class="wrap">
+    <header class="art-hero">
+      <div>
+        <p class="k">{j.estudio} · {j.ano} · {j.tema}</p>
+        <h1 style="margin:14px 0 20px">{h1}</h1>
+        <dl class="spec">
+          <div><dt>RTP</dt><dd>{v(j.rtp)}</dd></div><div><dt>Volatilidade</dt><dd>{v(j.volatilidade)}</dd></div>
+          <div><dt>Grade</dt><dd>{v(j.grade)}</dd></div><div><dt>Ganho máx.</dt><dd>{v(j.ganhoMax)}</dd></div>
+        </dl>
+        <div class="play">
+          <button class="pb demo-b" type="button" data-demo={j.slug} aria-label={`Abrir demo de ${j.nome}`}><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>Jogar demo grátis</button>
+          <a class="pb real-b" href={AFF} rel="sponsored nofollow noopener" target="_blank">Jogar na U888</a>
+          <small>18+. Jogue com responsabilidade.</small>
+        </div>
+      </div>
+      <div class="stage" style={`--glow:${j.cor};max-width:440px;justify-self:end;width:100%`}>
+        <img class="bgl" src={`/img/jogos/${j.slug}.webp`} alt="" width="1000" height="1000" aria-hidden="true">
+        <img class="fg" src={`/img/jogos/${j.slug}.webp`} alt={`${j.nome}, slot online da ${j.estudio}`} width="1000" height="1000" fetchpriority="high">
+        <span class="light" aria-hidden="true"></span>
+        <span class="tag">Arte oficial © {j.estudio}</span>
+      </div>
+    </header>
+    <div class="article">
+      <div class="prose">
+        {isGuia ? <Blocks blocks={art.intro} /> : editorial[j.slug].V.map((p, k) => <>{k === 0 && <h2 style="margin-top:0">O que observar na demo</h2>}<p>{p}</p></>)}
+        {!isGuia && <><h2>Ficha visual de {j.nome}</h2><div class="tblw"><table class="tbl"><tbody>
+          {['Paleta', 'Traço', 'Animação', 'Trilha sonora', 'No celular'].map((l, k) => <tr><td>{l}</td><td>{editorial[j.slug].F[k]}</td></tr>)}
+        </tbody></table></div>
+        <h2>Características do slot</h2><Blocks blocks={art.guia.find((s) => /caracter/i.test(s.h2))?.blocks || []} /></>}
+        {secoes.map((s) => <><h2>{s.h2}</h2><Blocks blocks={s.blocks} /></>)}
+        {isGuia && art.faq.length > 0 && <><h2 id="faq">Perguntas frequentes sobre {j.nome}</h2><Faq items={art.faq} open={-1} /></>}
+        <h2>Outros slots para conhecer</h2>
+        <div class="related">{irmaos.map((x) => <a href={`${base}${x.slug}/`}><img src={`/img/jogos/${x.slug}.webp`} alt={`${x.nome}, slot da ${x.estudio}`} width="90" height="90" loading="lazy"><span><strong>{x.nome}</strong><br><small style="color:var(--muted)">{x.apelido}</small></span></a>)}</div>
+        <p style="margin-top:22px">Volte ao <a href="/">{isGuia ? 'Guia U888' : 'guia de slots por design'}</a> ou veja o <a href={base}>catálogo completo</a>.</p>
+      </div>
+      <aside class="aside">
+        <div class="card"><h2>Ficha técnica</h2><ul>
+          <li>Estúdio: {j.estudio}</li><li>Lançamento: {j.ano}</li><li>Grade: {v(j.grade)} · {j.formas}</li>
+          <li>RTP padrão: {v(j.rtp)}</li><li>Volatilidade: {v(j.volatilidade)}</li><li>Ganho máximo: {v(j.ganhoMax)} a aposta</li></ul>
+          <p style="font-size:12px;color:var(--muted);margin-top:10px">Fonte: painel oficial do jogo. Pode variar na compra de bônus.</p></div>
+        <div class="card"><h2>Antes de jogar</h2><ul>
+          <li><a class="lk" href={contaUrl('/bonus/')}>Regras de bônus</a></li><li><a class="lk" href={contaUrl('/saque-pix/')}>Como sacar via PIX</a></li><li><a class="lk" href="/jogo-responsavel/">Jogo responsável</a></li></ul></div>
+      </aside>
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,14 @@
+---
+const { blocks = [], hLevel = 3 } = Astro.props;
+---
+{blocks.map((b) => {
+  if (b.t === 'p') return <p>{b.x}</p>;
+  if (b.t === 'h3') return <h3>{b.x}</h3>;
+  if (b.t === 'ul') return <ul>{b.items.map((i) => <li>{i}</li>)}</ul>;
+  if (b.t === 'ol') return <ol>{b.items.map((i) => <li>{i}</li>)}</ol>;
+  if (b.t === 'dl') return <dl>{b.items.map(([t, d]) => <><dt>{t}</dt><dd>{d}</dd></>)}</dl>;
+  if (b.t === 'table') return <div class="tblw"><table class="tbl">
+    {b.head && <thead><tr>{b.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>}
+    <tbody>{b.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody></table></div>;
+  return null;
+})}
