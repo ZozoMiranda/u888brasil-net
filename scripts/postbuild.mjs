@@ -41,7 +41,8 @@ for (const f of files) {
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(`${dist}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.sort().map((u) => `  <url><loc>${S.url}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(`${dist}/sitemap-index.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>${S.url}/sitemap.xml</loc><lastmod>${today}</lastmod></sitemap></sitemapindex>\n`);
-writeFileSync(`${dist}/robots.txt`, `User-agent: *\nAllow: /\n\nSitemap: ${S.url}/sitemap-index.xml\n`);
+const BOTS = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-Web", "anthropic-ai", "CCBot", "Google-Extended", "PerplexityBot", "Bytespider", "Applebot-Extended", "meta-externalagent"];
+writeFileSync(`${dist}/robots.txt`, `User-agent: *\nAllow: /\n\n${BOTS.map((b) => `User-agent: ${b}\nDisallow: /\n`).join('\n')}\nSitemap: ${S.url}/sitemap-index.xml\n`);
 writeFileSync(`${dist}/manifest.webmanifest`, JSON.stringify({ name: S.nome, short_name: S.nome, lang: 'pt-BR', start_url: '/', display: 'standalone', background_color: id === 'guia' ? '#0A0708' : '#07090A', theme_color: id === 'guia' ? '#E2405A' : '#B8E023', icons: [{ src: '/favicon.png', sizes: '512x512', type: 'image/png' }] }));
 writeFileSync(`dist/report-${id}.json`, JSON.stringify({ rows, erros }, null, 1));
 console.log(`\n[${id}] ${rows.length} páginas · ${sitemap.length} no sitemap · ${rows.filter((r) => r.noindex).length} noindex`);
