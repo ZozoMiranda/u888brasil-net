@@ -45,7 +45,7 @@ const cfg = Object.fromEntries(jogos.map((j) => [j.slug, { nome: j.nome, d: demo
     t1 = window.setTimeout(() => {
       etapa = 1; ext.href = j.f; status('Fonte principal lenta. Tentando fonte alternativa…'); f.src = j.f;
       t2 = window.setTimeout(() => { if (etapa === 1) { status('A demo não carregou. Use “Abrir em nova aba”.'); ext.focus(); } }, 8000);
-    }, 8000);
+    }, 15000);
     f.src = primary;
     stage.append(f);
   });
