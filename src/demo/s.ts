@@ -1,0 +1,2 @@
+export const s = ["drop-em","cursed-crypt","booze-bash","reign-of-rome","le-viking","pray-for-three","donny-dough","marlin-masters"];
+export const n: Record<string, string> = {"drop-em":"Drop'em","cursed-crypt":"Cursed Crypt","booze-bash":"Booze Bash","reign-of-rome":"Reign of Rome","le-viking":"Le Viking","pray-for-three":"Pray for Three","donny-dough":"Donny Dough","marlin-masters":"Marlin Masters"};
