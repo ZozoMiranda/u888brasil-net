@@ -1,7 +1,3 @@
----
-import { jogos, demoUrl } from '../lib/site.js';
-const cfg = Object.fromEntries(jogos.map((j) => [j.slug, { nome: j.nome, d: demoUrl(j, 'desktop'), m: demoUrl(j, 'mobile'), f: j.demoFallback }]));
----
 <dialog id="demo" class="demo" aria-label="Demo do jogo">
   <div class="demo__bar">
     <span class="demo__name"></span>
@@ -11,9 +7,8 @@ const cfg = Object.fromEntries(jogos.map((j) => [j.slug, { nome: j.nome, d: demo
   </div>
   <div class="demo__stage"><p class="demo__status">Carregando demo…</p></div>
 </dialog>
-<script type="application/json" id="demo-cfg" set:html={JSON.stringify(cfg)} />
 <script>
-  const CFG = JSON.parse(document.getElementById('demo-cfg')!.textContent || '{}');
+  import { has, name, build, alt } from '../demo/mount';
   const dlg = document.getElementById('demo') as HTMLDialogElement;
   const stage = dlg.querySelector('.demo__stage')!;
   const ext = dlg.querySelector('.demo__ext') as HTMLAnchorElement;
@@ -28,22 +23,23 @@ const cfg = Object.fromEntries(jogos.map((j) => [j.slug, { nome: j.nome, d: demo
   document.addEventListener('click', (e) => {
     const btn = (e.target as HTMLElement).closest('[data-demo]') as HTMLElement | null;
     if (!btn) return;
-    const j = CFG[btn.dataset.demo!]; if (!j) return;
+    const id = btn.dataset.demo!; if (!has(id)) return;
     opener = btn;
-    dlg.querySelector('.demo__name')!.textContent = j.nome;
-    const primary = matchMedia('(max-width: 760px)').matches ? j.m : j.d;
+    const nome = name(id);
+    dlg.querySelector('.demo__name')!.textContent = nome;
+    const primary = build(id, matchMedia('(max-width: 760px)').matches ? 'mobile' : 'desktop');
     ext.href = primary;
     status('Carregando demo…');
     dlg.showModal();
     const f = document.createElement('iframe');
-    f.title = `Demo de ${j.nome}`;
+    f.title = `Demo de ${nome}`;
     f.allow = 'fullscreen; autoplay';
     f.referrerPolicy = 'no-referrer-when-downgrade';
     f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-pointer-lock');
     let etapa = 0;
     f.addEventListener('load', () => { if (f.src && f.src !== 'about:blank') { clearTimeout(t1); clearTimeout(t2); stage.querySelector('.demo__status')?.remove(); } });
     t1 = window.setTimeout(() => {
-      etapa = 1; ext.href = j.f; status('Fonte principal lenta. Tentando fonte alternativa…'); f.src = j.f;
+      etapa = 1; const u = alt(id); ext.href = u; status('Fonte principal lenta. Tentando fonte alternativa…'); f.src = u;
       t2 = window.setTimeout(() => { if (etapa === 1) { status('A demo não carregou. Use “Abrir em nova aba”.'); ext.focus(); } }, 8000);
     }, 15000);
     f.src = primary;
