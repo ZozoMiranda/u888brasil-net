@@ -43,7 +43,11 @@ writeFileSync(`${dist}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<u
 writeFileSync(`${dist}/sitemap-index.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>${S.url}/sitemap.xml</loc><lastmod>${today}</lastmod></sitemap></sitemapindex>\n`);
 const BOTS = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-Web", "anthropic-ai", "CCBot", "Google-Extended", "PerplexityBot", "Bytespider", "Applebot-Extended", "meta-externalagent"];
 writeFileSync(`${dist}/robots.txt`, `User-agent: *\nAllow: /\n\n${BOTS.map((b) => `User-agent: ${b}\nDisallow: /\n`).join('\n')}\nSitemap: ${S.url}/sitemap-index.xml\n`);
-writeFileSync(`${dist}/manifest.webmanifest`, JSON.stringify({ name: S.nome, short_name: S.nome, lang: 'pt-BR', start_url: '/', display: 'standalone', background_color: id === 'guia' ? '#0A0708' : '#07090A', theme_color: id === 'guia' ? '#E2405A' : '#B8E023', icons: [{ src: '/favicon.png', sizes: '512x512', type: 'image/png' }] }));
+writeFileSync(`${dist}/manifest.webmanifest`, JSON.stringify({ name: S.nome, short_name: S.nome, lang: 'pt-BR', start_url: '/', display: 'standalone', background_color: { guia: '#0A0708', mundo: '#07090A', jogos: '#0B0814' }[id], theme_color: { guia: '#E2405A', mundo: '#B8E023', jogos: '#F2B33D' }[id], icons: [{ src: '/favicon.png', sizes: '512x512', type: 'image/png' }] }));
+// IndexNow (Bing/Yandex): chave pública servida na raiz
+const INDEXNOW = 'a3f1c9e27b5d4e8f9c0b1d2e3f4a5b6c';
+writeFileSync(`${dist}/${INDEXNOW}.txt`, INDEXNOW);
+writeFileSync(`dist/urls-${id}.txt`, sitemap.sort().map((u) => S.url + u).join('\n') + '\n');
 writeFileSync(`dist/report-${id}.json`, JSON.stringify({ rows, erros }, null, 1));
 console.log(`\n[${id}] ${rows.length} páginas · ${sitemap.length} no sitemap · ${rows.filter((r) => r.noindex).length} noindex`);
 for (const r of rows.sort((a, b) => a.url.localeCompare(b.url))) console.log(`${r.noindex ? 'NOINDEX' : 'index  '} ${String(r.words).padStart(5)}  t${r.tl} d${r.dl}  ${r.url}`);
