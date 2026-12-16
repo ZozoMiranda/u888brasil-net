@@ -24,7 +24,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [
 <meta name="description" content={description}>
 <link rel="canonical" href={canonical}>
 <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}>
-<meta name="theme-color" content={SITE.id === 'guia' ? '#0A0708' : '#07090A'}>
+<meta name="theme-color" content={{ guia: '#0A0708', mundo: '#07090A', jogos: '#0B0814' }[SITE.id]}>
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content={SITE.nome}>
 <meta property="og:title" content={title}><meta property="og:description" content={description}><meta property="og:url" content={canonical}>

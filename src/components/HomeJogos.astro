@@ -1,0 +1,56 @@
+---
+import Layout from './Layout.astro';
+import Blocks from './Blocks.astro';
+import Faq from './Faq.astro';
+import { SITE, AFF } from '../lib/site.js';
+import { faqLd } from '../lib/schema.js';
+import { home, internas, jogosNet, faqDe, semFaq, ficha, nomeCurto } from '../lib/jogosnet.js';
+import extra from '../data/demos-extra.json';
+const faq = faqDe(home);
+const secoes = semFaq(home);
+const schema = [
+  { '@type': 'Article', headline: home.meta.h1, inLanguage: 'pt-BR', author: { '@type': 'Organization', name: SITE.nome }, publisher: { '@id': SITE.url + '/#org' }, dateModified: '2026-12-16' },
+  { '@type': 'ItemList', name: 'Slots com demo grátis', itemListElement: jogosNet.map((j, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/${j.slug}/`, name: nomeCurto(j) })) },
+];
+if (faq.length) schema.push(faqLd(faq));
+---
+<Layout title={home.meta.title} description={home.meta.description.slice(0, 155)} path="/" schema={schema} demos>
+  <link slot="head" rel="preload" as="image" href="/img/hero-jogos.webp" fetchpriority="high">
+  <section class="hero">
+    <div class="art"><img src="/img/hero-jogos.webp" alt="Arte oficial dos slots Wild Bandito e Dragon Hatch, da PG Soft, e Sweet Bonanza, da Pragmatic Play" width="1600" height="900" fetchpriority="high"></div>
+    <div class="wrap">
+      <p class="k">{SITE.nome} · guia para iniciantes · 18+</p>
+      <h1>Como jogar slots: <em>guia completo</em> para quem está começando</h1>
+      <p class="lead">{secoes[0].blocks[0]?.x}</p>
+      <div class="ctas"><a class="btn" href="#demos">Ver demos grátis</a><a class="btn ghost" href={AFF} rel="sponsored nofollow noopener" target="_blank">Criar conta na U888</a></div>
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="prose" style="margin-top:32px;max-width:72ch"><Blocks blocks={secoes[0].blocks.slice(1)} /></div>
+    <section id="demos" aria-labelledby="demos-t" style="margin:8px 0 40px">
+      <h2 id="demos-t">Demos grátis para conhecer o jogo antes</h2>
+      <p style="color:var(--muted);max-width:70ch">As demos usam créditos fictícios e servem para entender a mecânica. Resultado na demo não indica resultado com dinheiro real.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px">
+        {jogosNet.map((j) => { const d = extra.find((x) => x.slug === j.demo); const f = ficha(j); return (
+          <div class="card" style="display:flex;flex-direction:column;gap:10px">
+            <a href={`/${j.slug}/`}><img src={`/img/jogos/${j.slug}.webp`} alt={`${d.nome}, slot da ${d.estudio}`} width="1000" height="1000" loading="lazy" style="width:100%;height:auto;border-radius:12px"></a>
+            <p class="k" style="margin:0">{d.estudio}</p>
+            <h3 style="margin:0"><a href={`/${j.slug}/`}>{d.nome}</a></h3>
+            <p style="margin:0;color:var(--muted);font-size:14px">RTP {f['RTP'] || 'no painel do jogo'} · {f['Volatilidade'] || ''}</p>
+            <div style="margin-top:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><button class="btn demo-b" type="button" data-demo={d.slug} aria-label={`Abrir demo de ${d.nome}`}>Jogar demo</button><a class="lk" href={`/${j.slug}/`}>Ver guia completo</a></div>
+          </div>); })}
+      </div>
+    </section>
+    <div class="article">
+      <div class="prose">
+        {secoes.slice(1).map((s) => <>{s.h2 && <h2>{s.h2}</h2>}<Blocks blocks={s.blocks} /></>)}
+        {faq.length > 0 && <><h2 id="faq">Perguntas frequentes</h2><Faq items={faq} open={-1} /></>}
+        <p style="margin-top:32px"><a class="btn" href={AFF} rel="sponsored nofollow noopener" target="_blank">Criar conta na U888</a></p>
+      </div>
+      <aside class="aside">
+        <div class="card"><h2>Guias de jogos</h2><ul>{internas.map((x) => <li><a class="lk" href={`/${x.slug}/`}>{nomeCurto(x)}</a></li>)}</ul></div>
+        <div class="card"><h2>Antes de jogar</h2><ul><li><a class="lk" href="/jogo-responsavel/">Jogo responsável</a></li><li><a class="lk" href="/metodologia/">Como escrevemos</a></li></ul></div>
+      </aside>
+    </div>
+  </div>
+</Layout>
