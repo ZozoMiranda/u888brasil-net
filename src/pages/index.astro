@@ -1,6 +1,7 @@
 ---
 import PilarA from '../components/PilarA.astro';
 import PilarB from '../components/PilarB.astro';
-import { isGuia } from '../lib/site.js';
+import HomeJogos from '../components/HomeJogos.astro';
+import { SITE } from '../lib/site.js';
 ---
-{isGuia ? <PilarA /> : <PilarB />}
+{SITE.id === 'guia' ? <PilarA /> : SITE.id === 'mundo' ? <PilarB /> : <HomeJogos />}
