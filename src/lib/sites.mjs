@@ -12,9 +12,15 @@ export const SITES = {
     og: '/img/og/og-mundo-u888.webp',
     nav: [['Slots', '/slots/'], ['Design', '/design/'], ['Demos grátis', '/#demos'], ['Como avaliar', '/#avaliar'], ['FAQ', '/#faq']],
   },
+  jogos: {
+    id: 'jogos', url: 'https://u888jogos.net', ga: 'G-6G348Y8T37', dominio: 'u888jogos.net', nome: 'Jogos U888',
+    jogosBase: '/', jogosLabel: 'Jogos',
+    og: '/img/og/og-jogos-u888.webp',
+    nav: [['Wild Bandito', '/wild-bandito/'], ['Sweet Bonanza', '/sweet-bonanza/'], ['Dragon Hatch', '/dragon-hatch/'], ['Free spins', '/slots-com-free-spins/'], ['Jogo responsável', '/jogo-responsavel/']],
+  },
 };
 // páginas de conta vivem no Guia; o Mundo aponta para lá
 export const GUIA = 'https://guiau888.com';
 
 // link comercial: u888.com com UTM de origem por domínio (trocar por link de afiliado com sub-ID quando houver)
-export const affFor = (id) => `https://u888.com/?utm_source=${id === 'guia' ? 'guiau888' : 'mundou888'}&utm_medium=seo&utm_campaign=editorial`;
+export const affFor = (id) => `https://u888.com/?utm_source=${{ guia: 'guiau888', mundo: 'mundou888', jogos: 'u888jogos' }[id]}&utm_medium=seo&utm_campaign=editorial`;
