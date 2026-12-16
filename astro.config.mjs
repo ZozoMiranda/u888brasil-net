@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import { SITES } from './src/lib/sites.mjs';
 
 const id = process.env.SITE_ID || 'guia';
-if (!SITES[id]) throw new Error(`SITE_ID inválido: ${id}. Use "guia" ou "mundo".`);
+if (!SITES[id]) throw new Error(`SITE_ID inválido: ${id}. Use "guia", "mundo" ou "jogos".`);
 
 export default defineConfig({
   site: SITES[id].url,
