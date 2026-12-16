@@ -7,6 +7,8 @@ Não publicar. Detalhes técnicos de conteúdo, demos e pós-build.
 - **mundou888.com**: `/`, `/slots/` + 8 análises de direção de arte, `/design/` + 10 comparativos, páginas institucionais. Links de conta apontam para o Guia.
 - Cada artigo da planilha foi dividido: jogabilidade no Guia, arte/som/símbolos no Mundo. Sem texto duplicado entre domínios.
 
+- **u888jogos.net** (SITE_ID=jogos, repo ZozoMiranda/u888jogos-net): Home = guia "Como jogar slots" + demos; `/wild-bandito/`, `/sweet-bonanza/`, `/dragon-hatch/` (demo jogável) e `/slots-com-free-spins/`. Textos da Lara (Google Docs), convertidos por `python3 -I scripts/build_jogosnet.py <pasta_txt>` para `src/data/jogosnet/`. GA4 G-6G348Y8T37.
+
 ## Conteúdo
 - `src/data/jogos.json`: ficha dos 8 jogos (gameId, version, RTP etc.). Campo ausente aparece como "Não publicado".
 - `src/data/editorial.json`: blocos editoriais A (Guia), B (Mundo), V (leitura visual) e F (ficha visual).
@@ -21,6 +23,9 @@ Não publicar. Detalhes técnicos de conteúdo, demos e pós-build.
 - Os endereços não aparecem em texto no site. `scripts/demo-encode.mjs` lê `jogos.json` e grava `src/demo/*.ts`: host (pontos trocados por `~`), caminho e query (ordem embaralhada + parâmetro inerte `_r`) em módulos separados, cada um com XOR (chave em `k.ts`) e base64. `mount.ts` monta a URL só no clique. Fallback no mesmo esquema (`e.ts`).
 - `src/demo/` é gerado: não editar à mão. Sem source map em produção (`vite.build.sourcemap: false`); scripts JS ficam embutidos no HTML (`assetsInlineLimit` para .js).
 
+- Demos extras (PG Soft e Pragmatic, só no u888jogos.net): `src/data/demos-extra.json` (URL principal + reserva demoslotsfun). Mesmo esquema de codificação; `a.ts` guarda os hosts e o índice `hi` de cada jogo.
+- Arte oficial capturada da tela de abertura das demos oficiais (crédito "Arte oficial © estúdio").
+
 ## Pós-build (`scripts/postbuild.mjs`)
 - Conta palavras do `<main>`; abaixo de 700 recebe `noindex, follow` e sai do sitemap.
 - Gera `sitemap.xml`, `sitemap-index.xml`, `robots.txt`, `manifest.webmanifest` e `dist/report-<id>.json`.
@@ -29,6 +34,10 @@ Não publicar. Detalhes técnicos de conteúdo, demos e pós-build.
 ## Estado em 13/12/2026
 - guia: 20 páginas, 15 indexáveis. mundo: 27 páginas, 22 indexáveis.
 - Em `noindex` até chegar o texto do cliente: `/sobre/`, `/metodologia/`, `/termos/`, `/privacidade/`.
+
+## 16/12/2026
+- mundou888: artigo do Dragon Hatch renomeado para `/design/como-jogar-dragon-hatch-em-2026-dicas-dragoes-e-rtp/` (sem "minutos pagantes"); redirect 301 da URL antiga no `vercel.json`.
+- IndexNow: chave pública `a3f1c9e27b5d4e8f9c0b1d2e3f4a5b6c.txt` na raiz; lista de URLs em `dist/urls-<id>.txt`.
 
 ## Pendências
 1. Link de afiliado final com sub-ID (`src/lib/sites.mjs`, constante `AFF`).
