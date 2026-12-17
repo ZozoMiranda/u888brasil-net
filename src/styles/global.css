@@ -2,6 +2,8 @@
 :root{--hd:'Anton',Impact,'Arial Narrow',sans-serif;--bd:'Inter Variable','Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--wrap:1240px;--gut:24px;--r:14px}
 [data-site=guia]{--bg-0:#0A0708;--bg-1:#150C0E;--bg-2:#1F1114;--accent:#E2405A;--accent-2:#FF7A5C;--chrome:#C9CCD2;--text:#F4EFEC;--muted:#A89C99;--line:rgba(226,64,90,.22);--on-accent:#fff}
 [data-site=jogos]{--bg-0:#0B0814;--bg-1:#130E22;--bg-2:#1C1530;--accent:#F2B33D;--accent-2:#A97BFF;--chrome:#CFC8DE;--text:#F3EFF8;--muted:#A49CB4;--line:rgba(242,179,61,.2);--on-accent:#0B0814}
+[data-site=brasil]{--bg-0:#100A0C;--bg-1:#1A0F12;--bg-2:#24151A;--accent:#FF6060;--accent-2:#FFB347;--chrome:#E3D2D2;--text:#F7EFEF;--muted:#B4A0A2;--line:rgba(255,96,96,.22);--on-accent:#100A0C}
+[data-site=play]{--bg-0:#070B14;--bg-1:#0D1424;--bg-2:#141D33;--accent:#78CDFF;--accent-2:#F2C14E;--chrome:#C8D4E8;--text:#EEF3FB;--muted:#97A3B8;--line:rgba(120,205,255,.2);--on-accent:#070B14}
 [data-site=mundo]{--bg-0:#07090A;--bg-1:#0B1210;--bg-2:#111A15;--accent:#B8E023;--accent-2:#4FB86A;--deep:#1B7A45;--text:#EEF3E6;--muted:#97A294;--line:rgba(184,224,35,.18);--on-accent:#07090A}
 
 *{box-sizing:border-box;margin:0;padding:0}
@@ -236,9 +238,11 @@ dialog.demo[open]{display:grid;grid-template-rows:auto 1fr;animation:zin .35s ea
 .play .real-b{background:linear-gradient(160deg,var(--pb2a),var(--pb2b))}
 .play small{font-size:13px;color:var(--muted)}
 [data-site=jogos]{--pb1a:#F7C65A;--pb1b:#C98A1C;--pb2a:#A97BFF;--pb2b:#5B34C7}
-[data-site=jogos] .play .demo-b{color:#0B0814}
-[data-site=jogos] .hero .art img{object-position:100% 40%}
-@media(min-width:1100px){[data-site=jogos] .hero .art{left:28%}}
+[data-site=brasil]{--pb1a:#FF7A7A;--pb1b:#C93A3A;--pb2a:#FFB347;--pb2b:#C9781C}
+[data-site=play]{--pb1a:#8FD8FF;--pb1b:#2F86C9;--pb2a:#F2C14E;--pb2b:#B8861C}
+:is([data-site=jogos],[data-site=brasil],[data-site=play]) .play .demo-b{color:var(--bg-0)}
+:is([data-site=jogos],[data-site=brasil],[data-site=play]) .hero .art img{object-position:100% 40%}
+@media(min-width:1100px){:is([data-site=jogos],[data-site=brasil],[data-site=play]) .hero .art{left:28%}}
 [data-site=guia]{--pb1a:#FF5A72;--pb1b:#C9283F;--pb2a:#5CC46F;--pb2b:#1B7A45}
 [data-site=mundo]{--pb1a:#C8F03A;--pb1b:#6FB52A;--pb2a:#F0566E;--pb2b:#B8243B}
 [data-site=mundo] .play .demo-b{color:#07090A}
