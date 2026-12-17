@@ -1,1 +1,1 @@
-{"buildCommand": "npm run build:brasil", "outputDirectory": "dist/brasil", "installCommand": "npm ci", "trailingSlash": true, "git": {"deploymentEnabled": false}}
+{"buildCommand":"npm run build:brasil","outputDirectory":"dist/brasil","installCommand":"npm ci","trailingSlash":true}
