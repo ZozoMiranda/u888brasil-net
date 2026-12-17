@@ -1,5 +1,56 @@
 [
- {"slug": "wild-bandito", "nome": "Wild Bandito", "estudio": "PG Soft", "url": "https://public.pg-demo.com/demo/?gi=104&lang=pt", "fb": "https://www.demoslotsfun.com/pt/slots/slot-demo-wild-bandito"},
- {"slug": "sweet-bonanza", "nome": "Sweet Bonanza", "estudio": "Pragmatic Play", "url": "https://demogamesfree.pragmaticplay.net/gs2c/openGame.do?lang=pt&cur=BRL&websiteUrl=https%3A%2F%2Fu888jogos.net%2F&gameSymbol=vs20fruitsw&jurisdiction=99&lobbyUrl=https%3A%2F%2Fu888jogos.net%2F", "fb": "https://www.demoslotsfun.com/pt/slots/slot-demo-sweet-bonanza"},
- {"slug": "dragon-hatch", "nome": "Dragon Hatch", "estudio": "PG Soft", "url": "https://public.pg-demo.com/demo/?gi=57&lang=pt", "fb": "https://www.demoslotsfun.com/pt/slots/slot-demo-dragon-hatch"}
+ {
+  "slug": "wild-bandito",
+  "nome": "Wild Bandito",
+  "estudio": "PG Soft",
+  "url": "https://public.pg-demo.com/demo/?gi=104&lang=pt",
+  "fb": "https://www.demoslotsfun.com/pt/slots/slot-demo-wild-bandito",
+  "rtp": "96,73%",
+  "vol": "Média"
+ },
+ {
+  "slug": "sweet-bonanza",
+  "nome": "Sweet Bonanza",
+  "estudio": "Pragmatic Play",
+  "url": "https://demogamesfree.pragmaticplay.net/gs2c/openGame.do?lang=pt&cur=BRL&websiteUrl=https%3A%2F%2Fu888jogos.net%2F&gameSymbol=vs20fruitsw&jurisdiction=99&lobbyUrl=https%3A%2F%2Fu888jogos.net%2F",
+  "fb": "https://www.demoslotsfun.com/pt/slots/slot-demo-sweet-bonanza",
+  "rtp": "96,48%",
+  "vol": "Média a alta"
+ },
+ {
+  "slug": "dragon-hatch",
+  "nome": "Dragon Hatch",
+  "estudio": "PG Soft",
+  "url": "https://public.pg-demo.com/demo/?gi=57&lang=pt",
+  "fb": "https://www.demoslotsfun.com/pt/slots/slot-demo-dragon-hatch",
+  "rtp": "96,83%",
+  "vol": "Média"
+ },
+ {
+  "slug": "fortune-rabbit",
+  "nome": "Fortune Rabbit",
+  "estudio": "PG Soft",
+  "url": "https://public.pg-demo.com/demo/?gi=1543462&lang=pt",
+  "fb": "https://www.demoslotsfun.com/pt/slots/slot-demo-fortune-rabbit",
+  "rtp": "96,75%",
+  "vol": "Média"
+ },
+ {
+  "slug": "ratinho-sortudo",
+  "nome": "Ratinho Sortudo (Lucky Mouse)",
+  "estudio": "Pragmatic Play",
+  "url": "https://demogamesfree.pragmaticplay.net/hub-demo/openGame.do?lang=pt&cur=BRL&websiteUrl=https%3A%2F%2Fu888play.org%2F&gameSymbol=vs10forwildly&jurisdiction=99",
+  "fb": "https://www.demoslotsfun.com/pt/slots/slot-demo-lucky-mouse",
+  "rtp": "até 96,57%",
+  "vol": "Alta"
+ },
+ {
+  "slug": "gates-of-olympus",
+  "nome": "Gates of Olympus",
+  "estudio": "Pragmatic Play",
+  "url": "https://demogamesfree.pragmaticplay.net/gs2c/openGame.do?lang=pt&cur=BRL&websiteUrl=https%3A%2F%2Fu888play.org%2F&gameSymbol=vs20olympgate&jurisdiction=99&lobbyUrl=https%3A%2F%2Fu888play.org%2F",
+  "fb": "https://www.demoslotsfun.com/pt/slots/slot-demo-gates-of-olympus",
+  "rtp": "96,50%",
+  "vol": "Alta"
+ }
 ]
