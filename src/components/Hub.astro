@@ -3,6 +3,8 @@ import Layout from './Layout.astro';
 import Crumbs from './Crumbs.astro';
 import { SITE, jogos, editorial, isGuia } from '../lib/site.js';
 import { crumbLd, itemListLd } from '../lib/schema.js';
+import DemoCatalogo from './DemoCatalogo.astro';
+import { extras } from '../lib/catalogo.js';
 const base = SITE.jogosBase;
 const crumbs = [['Início', '/'], [SITE.jogosLabel, base]];
 const title = isGuia ? 'Slots da Hacksaw com Demo Grátis: Catálogo | Guia U888' : 'Catálogo de Slots por Arte e Design | Mundo U888';
@@ -15,7 +17,7 @@ const intro = isGuia
   ? ['Este catálogo reúne oito slots da Hacksaw Gaming que você pode testar de graça, direto no navegador. A demo é a versão oficial do estúdio, com créditos fictícios, e abre em tela cheia sem cadastro.', 'Para cada jogo, a página de análise explica a mecânica principal, os bônus, como jogar e o que observar antes de colocar saldo. Os números da ficha, como RTP, volatilidade e ganho máximo, vêm do painel oficial de cada título.', 'Use a lista abaixo para comparar estilos. Quem prefere sessões mais estáveis tende a começar por Donny Dough, de volatilidade média. Quem busca potencial alto em bônus costuma olhar Reign of Rome e Pray for Three. Em qualquer caso, defina limites antes de jogar.', 'Uma forma prática de usar o catálogo é escolher dois jogos de perfis diferentes e jogar trinta giros na demo de cada um. Anote quantas vezes o recurso principal apareceu e quanto tempo o saldo fictício durou. Esse pequeno teste mostra, melhor do que qualquer número, qual ritmo combina com você.', 'Todos os jogos daqui são da Hacksaw Gaming, estúdio conhecido por mecânicas próprias como LootLines, Drop e Match-2-Win. Isso facilita comparar: a interface segue o mesmo padrão, então a diferença que você sente está na matemática e no design de cada título.']
   : ['Este catálogo reúne oito slots da Hacksaw Gaming escolhidos pela variedade visual: do traço de desenho dos anos 1930 à arte semirrealista, do neon de game show ao preto e branco gótico.', 'Cada análise começa pelo que a tela comunica, com paleta, personagens, animação e trilha, e só depois apresenta os números. A demo oficial roda na própria página, com créditos fictícios, para você conferir cada ponto.', 'Se você está começando a olhar slots pelo design, compare dois extremos: Pray for Three, quase todo monocromático, e Donny Dough, o mais saturado da seleção. A diferença mostra como cor e contraste organizam a informação na tela.', 'Ao jogar a demo, observe três coisas: se os símbolos de maior valor se destacam sem ler a tabela, se as animações de vitória atrasam o ritmo e se o som acompanha as mudanças de fase. São critérios simples que separam um slot bem produzido de um slot apenas bonito.', 'Todos os jogos daqui são da Hacksaw Gaming. A interface segue o mesmo padrão em todos, o que deixa a comparação mais justa: o que muda de um para outro é a direção de arte, a trilha e o ritmo das animações.'];
 ---
-<Layout title={title.length > 60 ? h1 : title} description={description} path={base} schema={[crumbLd(crumbs), itemListLd(jogos)]}>
+<Layout title={title.length > 60 ? h1 : title} description={description} path={base} schema={[crumbLd(crumbs), itemListLd(jogos)]} demos>
   <Crumbs items={crumbs} />
   <div class="wrap">
     <header class="art-hero" style="grid-template-columns:1fr"><div><p class="k">{SITE.jogosLabel} · Hacksaw Gaming</p><h1 style="margin:14px 0 18px">{h1}</h1><div class="prose">{intro.map((p) => <p>{p}</p>)}</div></div></header>
@@ -23,10 +25,11 @@ const intro = isGuia
     <p style="color:var(--muted);margin-bottom:8px;max-width:68ch">Valores de RTP padrão informados pelo estúdio. Clique no nome do jogo para abrir a análise completa e a demo grátis em tela cheia.</p>
     <div class="tblw"><table class="tbl"><thead><tr><th scope="col">Jogo</th><th scope="col">Tema</th><th scope="col">RTP</th><th scope="col">Volatilidade</th><th scope="col">Grade</th><th scope="col">Ganho máx.</th></tr></thead>
       <tbody>{jogos.map((j) => <tr><td><a class="lk" href={`${base}${j.slug}/`}>{j.nome}</a></td><td>{j.tema}</td><td class="mono">{j.rtp}</td><td>{j.volatilidade}</td><td class="mono">{j.grade}</td><td class="mono">{j.ganhoMax}</td></tr>)}</tbody></table></div>
-    <div class="hub" style="padding:40px 0 80px">
+    <div class="hub" style="padding:40px 0 40px">
       {jogos.map((j) => <a href={`${base}${j.slug}/`}>
         <img src={`/img/jogos/${j.slug}.webp`} alt={`${j.nome}, slot online da ${j.estudio}`} width="1000" height="1000" loading="lazy">
         <div><h2>{j.nome}</h2><p class="mono">RTP {j.rtp} · {j.volatilidade} · {j.ganhoMax}</p><p>{resumo(j)}</p></div></a>)}
     </div>
+    <div style="padding-bottom:80px"><DemoCatalogo itens={extras} id="mais-demos" titulo="Outros estúdios: demos grátis" intro="Além da Hacksaw, estas demos oficiais de PG Soft e Pragmatic Play rodam aqui mesmo, com créditos fictícios." /></div>
   </div>
 </Layout>

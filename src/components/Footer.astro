@@ -1,7 +1,7 @@
 ---
 import { SITE, jogos, isGuia, contaUrl } from '../lib/site.js';
-import { internas, nomeCurto } from '../lib/jogosnet.js';
-const isJ = SITE.id === 'jogos';
+import { internas, nomeCurto, homeLabel } from '../lib/jogosnet.js';
+const isJ = SITE.fam === 'jogos';
 const base = SITE.jogosBase;
 ---
 <footer class="ftr"><div class="wrap">
@@ -10,7 +10,7 @@ const base = SITE.jogosBase;
       <a href="/" aria-label={`${SITE.nome} — início`}><img src="/brand/u888-logo-dark.webp" alt="U888" width="556" height="99" loading="lazy" style="height:30px;width:auto"></a>
       <p class="note">Conteúdo independente sobre a U888. Informativo, sem garantia de ganhos. Proibido para menores de 18 anos.</p>
     </div>
-    {isJ ? <div><h4>Guias</h4><ul><li><a href="/">Como jogar slots</a></li>{internas.map((x) => <li><a href={`/${x.slug}/`}>{nomeCurto(x)}</a></li>)}</ul></div> : <>
+    {isJ ? <div><h4>Guias</h4><ul><li><a href="/">{homeLabel()}</a></li>{internas.map((x) => <li><a href={`/${x.slug}/`}>{nomeCurto(x)}</a></li>)}</ul></div> : <>
     <div><h4>{isGuia ? 'Guia' : 'Conta'}</h4><ul>
       <li><a href={contaUrl('/cadastro/')}>Cadastro</a></li><li><a href={contaUrl('/deposito/')}>Depósito</a></li>
       <li><a href={contaUrl('/saque-pix/')}>Saque via PIX</a></li><li><a href={contaUrl('/bonus/')}>Regras de bônus</a></li></ul></div>
@@ -22,7 +22,7 @@ const base = SITE.jogosBase;
       <li><a href="/termos/">Termos</a></li><li><a href="/privacidade/">Privacidade</a></li></ul></div>
   </div>
   <div class="legal">
-    <span>{isJ ? 'Jogos © PG Soft e Pragmatic Play. Demos oficiais dos estúdios com créditos fictícios.' : 'Personagens e jogos © Hacksaw Gaming. Arte de referência usada para fins editoriais e informativos.'}</span>
+    <span>{isJ ? 'Jogos e marcas © dos respectivos estúdios (PG Soft, Pragmatic Play, Hacksaw Gaming' + (SITE.id === 'brasil' ? ', Spribe' : '') + '). Demos oficiais com créditos fictícios.' : 'Personagens e jogos © Hacksaw Gaming, PG Soft e Pragmatic Play. Arte de referência usada para fins editoriais e informativos.'}</span>
     <span>+18. Jogue com responsabilidade. © 2026 {SITE.nome}</span>
   </div>
 </div></footer>
