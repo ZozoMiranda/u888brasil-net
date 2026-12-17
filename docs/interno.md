@@ -44,3 +44,12 @@ Não publicar. Detalhes técnicos de conteúdo, demos e pós-build.
 2. Texto jurídico de termos e privacidade.
 3. Teste das demos em 4G.
 4. Logo em SVG (hoje PNG/WebP derivado do arquivo enviado; variante escura só troca o preto por branco).
+
+## 16/12 (noite): u888brasil.net, u888play.org e catálogo de demos
+
+- Família "jogos": `fam: 'jogos'` em `src/lib/sites.mjs`. Os sites jogos, brasil e play usam HomeJogos/JogosPage. Cada página em `src/data/jogosnet/*.json` tem `site` (sem campo = jogos).
+- Novos: `npm run build:brasil` → dist/brasil (u888brasil.net, GA4 G-TPGZPN29JL) e `npm run build:play` → dist/play (u888play.org, GA4 G-3V7H1G1F93). Textos da Lara via `scripts/build_novos.py <pasta_txt>` (aplica ajustes de conformidade e conserta tabelas de 3 colunas).
+- Demos novas (`src/data/demos-extra.json`): Fortune Rabbit (PG gi=1543462), Ratinho Sortudo/Lucky Mouse (Pragmatic vs10forwildly), Gates of Olympus (Pragmatic vs20olympgate). Aviator sem iframe (a demo da Spribe exige sessão do operador).
+- Catálogo (`src/components/DemoCatalogo.astro`, `src/lib/catalogo.js`): todas as 14 demos em todos os sites. Link para guia só quando a página existe no mesmo site; nunca link entre sites da rede. Textos continuam exclusivos por site (cards da Lara no Pipefy).
+- Parser: linha `STORYTELLING` vira seção "Crônica: …" (antes caía dentro do FAQ e do schema FAQ).
+- Imagens: arte oficial capturada das demos (tela de abertura), crédito "Arte oficial © estúdio". Nada gerado por IA com personagens ou logos dos jogos.
