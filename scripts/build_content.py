@@ -53,6 +53,8 @@ def parse(txt):
             elif k == 'H1': meta['h1'] = v.rstrip('.')
             else: blocks.append({'t': k.lower(), 'x': v.rstrip('.')})
             i += 1; continue
+        if l.upper() == 'STORYTELLING' and i + 1 < len(L):
+            blocks.append({'t': 'h2', 'x': 'Crônica: ' + clean(L[i + 1]).rstrip('.'), 'story': True}); i += 2; continue
         if l.startswith('[Alt Text'):
             i += 1; continue
         if is_short(l) and i + 3 < len(L) and all(is_short(x) for x in L[i:i + 4]):
@@ -99,6 +101,7 @@ def sections(blocks):
     for b in blocks:
         if b['t'] == 'h2':
             out.append(cur); cur = {'h2': b['x'], 'blocks': []}
+            if b.get('story'): cur['story'] = True
         else:
             cur['blocks'].append(b)
     out.append(cur)
