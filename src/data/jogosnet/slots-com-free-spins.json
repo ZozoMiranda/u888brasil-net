@@ -355,15 +355,13 @@
     {
      "t": "p",
      "x": "-----------------------------------------------------------------------------------------------------------"
-    },
-    {
-     "t": "p",
-     "x": "STORYTELLING"
-    },
-    {
-     "t": "p",
-     "x": "Dez bônus, uma noite e um scatter que não me deixou dormir"
-    },
+    }
+   ]
+  },
+  {
+   "h2": "Crônica: Dez bônus, uma noite e um scatter que não me deixou dormir",
+   "story": true,
+   "blocks": [
     {
      "t": "p",
      "x": "Eu só queria jogar \"uma rodadinha\" antes de dormir. Mentira. Eu sempre soube que não seria uma só."

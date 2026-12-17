@@ -311,15 +311,13 @@
     {
      "t": "p",
      "x": "-----------------------------------------------------------------------------------------------------------"
-    },
-    {
-     "t": "p",
-     "x": "STORYTELLING"
-    },
-    {
-     "t": "p",
-     "x": "Eu e o caderno do horário pagante"
-    },
+    }
+   ]
+  },
+  {
+   "h2": "Crônica: Eu e o caderno do horário pagante",
+   "story": true,
+   "blocks": [
     {
      "t": "p",
      "x": "Meu primo Marcos me avisou: \"Não existe horário pagante.\" Eu respondi: \"Existe, só ainda não anotei.\""

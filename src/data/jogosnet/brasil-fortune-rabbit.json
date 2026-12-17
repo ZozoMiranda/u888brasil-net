@@ -1,0 +1,455 @@
+{
+ "site": "brasil",
+ "slug": "fortune-rabbit",
+ "tipo": "jogo",
+ "demo": "fortune-rabbit",
+ "meta": {
+  "title": "Fortune Rabbit Paga Mesmo? RTP, Volatilidade e Como Jogar",
+  "description": "O Fortune Rabbit paga mesmo? Veja como funciona o jogo do coelho da PG Soft: RTP, volatilidade, Fortune Spins, símbolos de prêmio e o mito do horário pagante.",
+  "h1": "Fortune Rabbit Paga Mesmo? Como Funciona o Jogo do Coelho, RTP e Volatilidade"
+ },
+ "secoes": [
+  {
+   "h2": null,
+   "blocks": [
+    {
+     "t": "p",
+     "x": "\"Paga mesmo?\" é a dúvida que mais acompanha o nome do coelho da PG Soft nas buscas. A resposta curta é que o jogo paga conforme a sua matemática e o seu RNG, e isso não significa que cada sessão termine com ganho. Neste guia você entende como o Fortune Rabbit funciona, o que são os símbolos de prêmio e o recurso Fortune Spins, o que esperam de RTP e volatilidade e por que não existe horário pagante."
+    }
+   ]
+  },
+  {
+   "h2": "Fortune Rabbit paga mesmo?",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Sim, o Fortune Rabbit paga prêmios de acordo com suas regras e com o resultado de cada giro, definido por RNG. O que ele não faz é garantir ganho. O RTP de 96,75% é uma média teórica calculada sobre milhões de rodadas e não indica o que acontece em uma única sessão. Em uma sessão, é possível sair com prêmios ou perder o valor apostado."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Característica",
+      "Informação"
+     ],
+     "rows": [
+      [
+       "Provedor",
+       "PG Soft"
+      ],
+      [
+       "Lançamento",
+       "2023"
+      ],
+      [
+       "Grade",
+       "3-4-3 (rolos laterais com 3 linhas, central com 4)"
+      ],
+      [
+       "Linhas de pagamento",
+       "10 fixas"
+      ],
+      [
+       "RTP",
+       "96,75%"
+      ],
+      [
+       "Volatilidade",
+       "Média"
+      ],
+      [
+       "Ganho máximo",
+       "5.000x a aposta"
+      ],
+      [
+       "Recurso principal",
+       "Fortune Rabbit Feature com 8 Fortune Spins"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "h2": "Como o jogo do coelho funciona",
+   "blocks": [
+    {
+     "t": "h3",
+     "x": "Wilds e símbolos de pagamento"
+    },
+    {
+     "t": "p",
+     "x": "Como em outros slots de linhas, os ganhos vêm de combinações nas 10 linhas fixas. Os Wilds substituem símbolos de pagamento para completar combinações e podem render prêmios maiores."
+    },
+    {
+     "t": "h3",
+     "x": "Símbolos de prêmio"
+    },
+    {
+     "t": "p",
+     "x": "São os protagonistas do jogo. Cada um carrega um valor, de até 500x a aposta, e quando 5 ou mais aparecem ao mesmo tempo na tela, os valores são somados e pagos."
+    },
+    {
+     "t": "h3",
+     "x": "Fortune Rabbit Feature e Fortune Spins"
+    },
+    {
+     "t": "p",
+     "x": "O recurso especial pode ser ativado de forma aleatória em qualquer giro. Quando acontece, o jogador recebe 8 Fortune Spins, nos quais só aparecem símbolos de prêmio nos rolos. É nesse recurso que vem o maior potencial do jogo, e como a ativação é aleatória, não há como prevê-la."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Elemento",
+      "Como Funciona"
+     ],
+     "rows": [
+      [
+       "Wild",
+       "Substitui símbolos de pagamento"
+      ],
+      [
+       "Símbolo de prêmio",
+       "Valor de até 500x; paga quando 5 ou mais aparecem"
+      ],
+      [
+       "Fortune Spins",
+       "8 giros em que só aparecem símbolos de prêmio"
+      ],
+      [
+       "Ativação do recurso",
+       "Aleatória, em qualquer giro"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "h2": "RTP: o que significa 96,75% na prática",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "RTP quer dizer Return to Player. Um RTP de 96,75% indica que, em média e ao longo de milhões de rodadas, o jogo retorna cerca de R$96,75 a cada R$100 apostados. O restante é a margem da casa. Análises do setor costumam apontar que esse valor fica acima da média dos slots, mas lembre-se de que:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "É uma média de longo prazo, não uma previsão de sessão.",
+      "O RTP pode variar entre plataformas que usam configurações diferentes.",
+      "Confira o RTP na tela de informações do jogo antes de jogar."
+     ]
+    }
+   ]
+  },
+  {
+   "h2": "Volatilidade média: como é o ritmo do jogo",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A volatilidade média indica um equilíbrio: prêmios menores aparecem com certa regularidade, enquanto prêmios maiores acontecem de forma mais ocasional. Isso não impede períodos sem vitória, nem garante prêmios altos. O teto de 5.000x é o máximo teórico, e não o resultado esperado."
+    }
+   ]
+  },
+  {
+   "h2": "Existem horários pagantes no Fortune Rabbit? Não",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A verdade é que os ganhos no coelho são sempre aleatórios. O cérebro humano procura padrões. Uma sequência de vitórias seguida de uma sequência de perdas vira \"o jogo esquentou\" ou \"o jogo esfriou\". Na prática, é a variância natural. O Fortune Rabbit usa RNG, e cada giro é independente do anterior. Isso derruba a ideia de horário pagante: um giro às 14h tem as mesmas chances de um giro às 2h da manhã."
+    }
+   ]
+  },
+  {
+   "h2": "Como Jogar o Fortune Rabbit: Primeiros Passos",
+   "blocks": [
+    {
+     "t": "ol",
+     "items": [
+      "Escolha uma plataforma confiável e confirme se o jogo está disponível.",
+      "Leia as informações do jogo, com RTP, regras e recursos.",
+      "Teste a versão Fortune Rabbit demo, para conhecer os símbolos de prêmio e os Fortune Spins.",
+      "Defina um orçamento antes de apostar.",
+      "Ajuste a aposta em um valor que caiba no limite definido.",
+      "Gire e acompanhe os Wilds e os símbolos de prêmio.",
+      "Respeite os limites de tempo e de gasto."
+     ]
+    }
+   ]
+  },
+  {
+   "h2": "Outros Slots Online Parecidos com o Coelho Fortune",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Quem gosta do estilo da série Fortune, da PG Soft, pode se divertir com:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Fortune Tiger: RTP de 96,81% e volatilidade média, com grade simples e visual vibrante.",
+      "Fortune Mouse: grade 3x3, RTP de 96,96%, volatilidade média e ganho máximo de 1.000x, com recurso de Wild respin.",
+      "Outros da série: a coleção Fortune inclui também Fortune Ox, Fortune Dragon e Fortune Gods, cada um com visual e mecânica próprios."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Compare sempre RTP, volatilidade e recursos na tela de informações antes de escolher."
+    }
+   ]
+  },
+  {
+   "h2": "Vale a Pena Fazer Bet no Coelho?",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Se você curte slots coloridos, com um recurso aleatório que pode aparecer a qualquer giro, o Fortune Rabbit é uma boa pedida para conhecer. O RTP de 96,75%, a volatilidade média e o ganho máximo de 5.000x formam um pacote atraente, e os Fortune Spins garantem aquele momento em que a tela inteira vira festa de símbolos de prêmio."
+    },
+    {
+     "t": "p",
+     "x": "O segredo é entrar com a mentalidade certa: sem expectativas de \"horário pagante\", sem pressa e com limite definido. Assim, o jogo do coelho vira o que deve ser, uma diversão leve. Teste o Fortune Rabbit demo grátis primeiro, faça pausas e jogue por diversão."
+    }
+   ]
+  },
+  {
+   "h2": "Fortune Rabbit ou Fortune Tiger?",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Depende do que você procura, porque os dois são slots da PG Soft com perfis parecidos. Veja a comparação:"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Característica",
+      "Fortune Rabbit",
+      "Fortune Tiger"
+     ],
+     "rows": [
+      [
+       "RTP",
+       "96,75%",
+       "96,81%"
+      ],
+      [
+       "Volatilidade",
+       "Média",
+       "Média"
+      ],
+      [
+       "Ganho máximo",
+       "5.000x",
+       "Confirme na tela do jogo"
+      ],
+      [
+       "Destaque",
+       "Fortune Spins com símbolos de prêmio",
+       "Visual vibrante e grade simples"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "O Rabbit tem o ganho máximo mais alto e um recurso aleatório marcante, enquanto o Tigrinho é uma opção bastante popular e direta. Teste os dois na demo e escolha o que combina com seu estilo."
+    }
+   ]
+  },
+  {
+   "h2": "Perguntas Frequentes sobre o Fortune Rabbit",
+   "blocks": [
+    {
+     "t": "h3",
+     "x": "Fortune Rabbit paga mesmo?"
+    },
+    {
+     "t": "p",
+     "x": "Sim, o jogo paga prêmios de acordo com suas regras e com o resultado de cada giro, definido por RNG. Isso não significa ganho garantido: o RTP de 96,75% é uma média de longo prazo e não prevê o que acontece em uma sessão."
+    },
+    {
+     "t": "h3",
+     "x": "Qual estratégia para ganhar no coelho?"
+    },
+    {
+     "t": "p",
+     "x": "Não existe estratégia que garanta ganhos no Fortune Rabbit, porque cada giro é aleatório e independente do anterior. O que existe é gestão de risco: definir um orçamento antes de jogar, usar apostas proporcionais ao saldo, fazer pausas e nunca aumentar a aposta para recuperar perdas. Isso não aumenta a chance de ganhar, mas ajuda a manter o jogo como diversão."
+    },
+    {
+     "t": "h3",
+     "x": "Quem faz o coelho soltar a carta?"
+    },
+    {
+     "t": "p",
+     "x": "Ninguém e nada faz isso de forma controlada. A \"carta\" é uma expressão popular entre jogadores para o momento em que o recurso especial aparece, e a ativação do Fortune Rabbit Feature é aleatória, podendo ocorrer em qualquer giro. Não há ação, horário ou sequência de apostas que faça o recurso aparecer."
+    },
+    {
+     "t": "h3",
+     "x": "Como o coelho paga os prêmios?"
+    },
+    {
+     "t": "p",
+     "x": "O pagamento depende das combinações e dos símbolos de prêmio que o RNG sorteia. Para aproveitar melhor, conheça as regras, teste o jogo do coelho demo e acompanhe os recursos, como os Fortune Spins e os símbolos de prêmio, que somam valores quando 5 ou mais aparecem na tela."
+    },
+    {
+     "t": "h3",
+     "x": "Qual é o RTP do Fortune Rabbit?"
+    },
+    {
+     "t": "p",
+     "x": "O RTP divulgado é de 96,75%. Confira o valor exibido na tela de informações do jogo na plataforma, pois ele pode variar conforme a versão."
+    },
+    {
+     "t": "h3",
+     "x": "Qual é o ganho máximo do Fortune Rabbit?"
+    },
+    {
+     "t": "p",
+     "x": "O ganho máximo é de 5.000 vezes a aposta em uma única rodada. É um teto teórico, e não o resultado esperado."
+    },
+    {
+     "t": "h3",
+     "x": "A volatilidade do Fortune Rabbit é alta ou média?"
+    },
+    {
+     "t": "p",
+     "x": "Média. Isso indica um equilíbrio entre prêmios menores e maiores, mas não elimina períodos sem vitória."
+    },
+    {
+     "t": "h3",
+     "x": "O que são os Fortune Spins?"
+    },
+    {
+     "t": "p",
+     "x": "É o recurso especial do jogo, ativado de forma aleatória, que concede 8 giros nos quais só aparecem símbolos de prêmio nos rolos."
+    },
+    {
+     "t": "h3",
+     "x": "Como funcionam os símbolos de prêmio?"
+    },
+    {
+     "t": "p",
+     "x": "Cada símbolo de prêmio carrega um valor de até 500x a aposta. Quando 5 ou mais aparecem ao mesmo tempo, os valores são somados e pagos."
+    },
+    {
+     "t": "h3",
+     "x": "Existe horário pagante no Jogo do Coelhinho?"
+    },
+    {
+     "t": "p",
+     "x": "Não. O RNG funciona de forma contínua e independente do horário, então as chances de um resultado são as mesmas a qualquer hora."
+    },
+    {
+     "t": "h3",
+     "x": "Posso jogar o Fortune Rabbit grátis?"
+    },
+    {
+     "t": "p",
+     "x": "Sim, é possível jogar o jogo do coelho de graça através da versão demo."
+    },
+    {
+     "t": "p",
+     "x": "---------------------------------------------------------------------------------------------------------------"
+    }
+   ]
+  },
+  {
+   "h2": "Crônica: Fui convocado por um coelho para uma colheita que eu não plantei",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "O convite veio por escrito, em papel de arroz, com selo vermelho. Dizia:"
+    },
+    {
+     "t": "p",
+     "x": "\"Precisa-se de alguém para vigiar a plantação. Experiência desejável: nenhuma.\""
+    },
+    {
+     "t": "p",
+     "x": "Eu tinha exatamente essa."
+    },
+    {
+     "t": "p",
+     "x": "A plantação ficava numa grade esquisita, com três rolos, e o do meio era mais alto, como se tivesse crescido por vaidade. O coelho, claro, era o chefe. Pose de quem já viu muita colheita ruim e muita colheita boa, e guarda tudo para si."
+    },
+    {
+     "t": "p",
+     "x": "Primeira regra do contrato: limite de gasto. Eu escrevi a lápis, porque a caneta, nesse jogo, é do coelho."
+    },
+    {
+     "t": "p",
+     "x": "Primeiros giros: nada de especial. Uma linha aqui, outra ali, símbolos orientais passando como se eu fosse figurante da própria plantação. Cada prêmio pequeno me dava a sensação de estar sendo cumprimentado de longe."
+    },
+    {
+     "t": "p",
+     "x": "Então vi uma moldura dourada. Um símbolo de prêmio, com um número bonito. Depois outro. Contei: quatro."
+    },
+    {
+     "t": "p",
+     "x": "— Falta um — murmurei."
+    },
+    {
+     "t": "p",
+     "x": "Faltou."
+    },
+    {
+     "t": "p",
+     "x": "O coelho olhou para mim. Eu olhei para o coelho. Ninguém falou nada, mas a mensagem estava clara: cinco ou mais, ou nada de soma."
+    },
+    {
+     "t": "p",
+     "x": "Meu primo Marcos passou, olhou para a tela e perguntou:"
+    },
+    {
+     "t": "p",
+     "x": "— Esse recurso especial, quando ele vem?"
+    },
+    {
+     "t": "p",
+     "x": "— Aleatório — respondi, com a seriedade de quem leu o manual."
+    },
+    {
+     "t": "p",
+     "x": "— Mas tem horário?"
+    },
+    {
+     "t": "p",
+     "x": "— O coelho não usa relógio."
+    },
+    {
+     "t": "p",
+     "x": "Foi aí que o recurso apareceu. Do nada. No meio de um giro. A tela mudou, a música subiu, e as palavras Fortune Spins surgiram como uma notificação importante. Oito giros, só símbolos de prêmio."
+    },
+    {
+     "t": "p",
+     "x": "Fiquei em silêncio. Cada giro virou um pequeno suspense: um símbolo de prêmio, dois, três.. A tela parecia uma feira de prêmios, e eu, o único visitante."
+    },
+    {
+     "t": "p",
+     "x": "Terminei o recurso sem me gabar. Sabia que não era mérito meu. O coelho decide, eu só observo."
+    },
+    {
+     "t": "p",
+     "x": "No fim da noite, olhei o caderninho e vi que tinha anotado três coisas importantes:"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "Limite é o único jeito de ser guardião da colheita.",
+      "Não existe horário pagante.",
+      "O coelho não aceita elogios."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Fechei o jogo, guardei o limite e deixei a colheita em paz."
+    },
+    {
+     "t": "p",
+     "x": "Na saída, o coelho ficou parado, na tela apagada."
+    },
+    {
+     "t": "p",
+     "x": "Eu juro que ele piscou."
+    }
+   ],
+   "story": true
+  }
+ ],
+ "nome": "Fortune Rabbit"
+}

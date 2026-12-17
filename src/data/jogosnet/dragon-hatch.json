@@ -277,15 +277,13 @@
     {
      "t": "p",
      "x": "-----------------------------------------------------------------------------------------------------------"
-    },
-    {
-     "t": "p",
-     "x": "STORYTELLING"
-    },
-    {
-     "t": "p",
-     "x": "Fui contratado para chocar ovos e nunca me avisaram do plano de carreira"
-    },
+    }
+   ]
+  },
+  {
+   "h2": "Crônica: Fui contratado para chocar ovos e nunca me avisaram do plano de carreira",
+   "story": true,
+   "blocks": [
     {
      "t": "p",
      "x": "O anúncio dizia: \"Precisa-se de babá de ovos. Experiência desejável, mas não essencial\"."

@@ -295,15 +295,13 @@
     {
      "t": "p",
      "x": "-----------------------------------------------------------------------------------------------------------"
-    },
-    {
-     "t": "p",
-     "x": "STORYTELLING"
-    },
-    {
-     "t": "p",
-     "x": "Fui expulso de uma doceria por causa de uma melancia"
-    },
+    }
+   ]
+  },
+  {
+   "h2": "Crônica: Fui expulso de uma doceria por causa de uma melancia",
+   "story": true,
+   "blocks": [
     {
      "t": "p",
      "x": "Não é metáfora. Fui expulso mesmo, ou quase. A melancia só estava no lugar errado, na hora errada, em quantidade suspeita."
