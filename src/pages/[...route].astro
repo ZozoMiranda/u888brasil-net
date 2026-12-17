@@ -8,6 +8,7 @@ import JogosPage from '../components/JogosPage.astro';
 import { internas } from '../lib/jogosnet.js';
 import { SITE, jogos } from '../lib/site.js';
 import { CONTA, COMUNS } from '../data/paginas.js';
+import { SITES } from '../lib/sites.mjs';
 
 export function getStaticPaths() {
   const all = import.meta.glob('../data/artigos/*.json', { eager: true });
@@ -16,7 +17,7 @@ export function getStaticPaths() {
   const outros = arts.filter((a) => a.tipo === 'artigo');
   const id = import.meta.env.SITE_ID || 'guia';
   const r = [];
-  if (id === 'jogos') {
+  if (SITES[id].fam === 'jogos') {
     for (const p of internas) r.push({ params: { route: p.slug }, props: { k: 'jn', p } });
     for (const [s, p] of Object.entries(COMUNS)) r.push({ params: { route: s }, props: { k: 'info', slug: s, p } });
     return r;
