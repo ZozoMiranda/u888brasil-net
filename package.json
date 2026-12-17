@@ -8,7 +8,9 @@
     "build:guia": "SITE_ID=guia astro build && SITE_ID=guia node scripts/postbuild.mjs",
     "build:mundo": "SITE_ID=mundo astro build && SITE_ID=mundo node scripts/postbuild.mjs",
     "build:jogos": "SITE_ID=jogos astro build && SITE_ID=jogos node scripts/postbuild.mjs",
-    "build": "npm run build:guia && npm run build:mundo && npm run build:jogos",
+    "build:brasil": "SITE_ID=brasil astro build && SITE_ID=brasil node scripts/postbuild.mjs",
+    "build:play": "SITE_ID=play astro build && SITE_ID=play node scripts/postbuild.mjs",
+    "build": "npm run build:guia && npm run build:mundo && npm run build:jogos && npm run build:brasil && npm run build:play",
     "dev": "astro dev"
   },
   "keywords": [],
