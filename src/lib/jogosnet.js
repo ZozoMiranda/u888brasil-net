@@ -1,6 +1,7 @@
 // Páginas do u888jogos.net (textos da Lara). Utilitários de FAQ e ficha.
 const all = import.meta.glob('../data/jogosnet/*.json', { eager: true });
-export const paginas = Object.values(all).map((m) => m.default);
+import { SITE } from './site.js';
+export const paginas = Object.values(all).map((m) => m.default).filter((p) => (p.site || 'jogos') === SITE.id);
 export const home = paginas.find((p) => p.tipo === 'home');
 export const internas = paginas.filter((p) => p.tipo !== 'home');
 export const jogosNet = internas.filter((p) => p.tipo === 'jogo');
@@ -22,4 +23,5 @@ export function ficha(p) {
   for (const s of p.secoes) for (const b of s.blocks) if (b.t === 'table' && b.head && /caracter/i.test(b.head[0])) return Object.fromEntries(b.rows);
   return {};
 }
-export const nomeCurto = (p) => (p.meta.h1 || '').split(/[:(]/)[0].replace(/ na u888$/i, '').replace(/ slot$/i, '').trim();
+export const nomeCurto = (p) => p.nome || (p.meta.h1 || '').split(/[:(]/)[0].replace(/ na u888$/i, '').replace(/ slot$/i, '').trim();
+export const homeLabel = () => (home ? nomeCurto(home) : 'Início');
